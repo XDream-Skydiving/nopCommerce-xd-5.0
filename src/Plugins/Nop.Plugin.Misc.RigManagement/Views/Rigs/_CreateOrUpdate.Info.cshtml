@@ -1,0 +1,239 @@
+﻿@using Nop.Plugin.Misc.RigManagement.Enums
+@model Nop.Plugin.Misc.RigManagement.Models.ViewRigModel
+
+@{
+    var currentRental = Model.RentalCustomers?.FirstOrDefault(x => !x.EndDate.HasValue);
+}
+
+<div class="card-body">
+    @if (ViewBag.Notification != null)
+    {
+        <div class="mb-3 alert alert-@ViewBag.NotificationLevel">@ViewBag.Notification</div>
+    }
+
+    <div class="form-group row">
+        <div class="col-md-3">
+            <div class="label-wrapper">
+                <label>Location</label>
+                <div class="ico-help" title="OwnerType">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            @if (currentRental != null)
+            {
+                <span>@currentRental.CustomerName</span>
+                @if (currentRental.CustomerNextRenewalDate.HasValue)
+                {
+                    <br />
+                    <span>Renews @currentRental.CustomerNextRenewalDate.Value.ToString("dd/MM/yyyy")</span>
+                }
+            }
+            else
+            {
+                <span>No current rental info found</span>
+            }
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <div class="col-md-3">
+            <div class="label-wrapper">
+                <nop-label asp-for="RigName" />
+                <div class="ico-help" title="RigName">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="RigName" />
+            <span asp-validation-for="RigName"></span>
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <div class="col-md-3">
+            <div class="label-wrapper">
+                <nop-label asp-for="OwnerType" />
+                <div class="ico-help" title="OwnerType">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <select class="form-control" name="OwnerType" id="ownerTypeId" data-ownerTypeId="@Model.OwnerType">
+                <option value="0">XDream</option>
+                <option value="2">Customer</option>
+            </select>
+            <span asp-validation-for="OwnerType"></span>
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <div class="col-md-3">
+            <div class="label-wrapper">
+                <nop-label asp-for="Notes" />
+                <div class="ico-help" title="Notes">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="Notes" />
+            <span asp-validation-for="Notes"></span>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-3">
+            <div class="label-wrapper">
+                <nop-label asp-for="RepackDueDate" />
+                <div class="ico-help" title="RepackDueDate">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="RepackDueDate" />
+            <span asp-validation-for="RepackDueDate"></span>
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <div class="col-md-3">
+            <div class="label-wrapper">
+                <nop-label asp-for="RentListed" />
+                <div class="ico-help" title="RentListed">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="RentListed" />
+            <span asp-validation-for="RentListed"></span>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-3">
+            <div class="label-wrapper">
+                <nop-label asp-for="ShortRentListed" />
+                <div class="ico-help" title="RentListed">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="ShortRentListed" />
+            <span asp-validation-for="ShortRentListed"></span>
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <div class="col-md-3">
+            <div class="label-wrapper">
+                <nop-label asp-for="RentalStateId" />
+                <div class="ico-help" title="RentalStateId">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <select class="form-control" name="RentalStateId" id="RentalStateId" data-rentalStateId="@Model.RentalStateId">
+                <option value="@((int)RentalState.AvailablePacked)">Available (packed)</option>
+                <option value="@((int)RentalState.UnavailableInAir)">In Air (signed out)</option>
+                <option value="@((int)RentalState.UnavailablePacking)">Being Packed</option>
+                <option value="@((int)RentalState.UnavailableAwaitingPacking)">Awaiting Packing</option>
+            </select>
+            <span asp-validation-for="RentalStateId"></span>
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <div class="col-md">
+            <div class="label-wrapper">
+                <nop-label asp-for="SoldDate" />
+                <div class="ico-help" title="SoldDate">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="SoldDate" />
+            <span asp-validation-for="SoldDate"></span>
+            <span>Adding a sold date will set owner type to Customer. For now, components still need sold date setting separately.</span>
+        </div>
+    </div>
+
+</div>
+
+<div class="card-body" style="background-color: #DDD;">
+    <h5>Not yet Implemented</h5>
+    <div class="form-group row">
+        <div class="col-md-3">
+            <div class="label-wrapper">
+                <nop-label asp-for="AvailableToRentalCustomerForPurchase" />
+                <div class="ico-help" title="AvailableToRentalCustomerForPurchase">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <input type="checkbox" asp-for="AvailableToRentalCustomerForPurchase" readonly />
+            <span asp-validation-for="AvailableToRentalCustomerForPurchase"></span>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-3">
+            <div class="label-wrapper">
+                <nop-label asp-for="WebSaleList" />
+                <div class="ico-help" title="WebSaleList">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="WebSaleList" disabled />
+            <span asp-validation-for="WebSaleList"></span>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-3">
+            <div class="label-wrapper">
+                <nop-label asp-for="WebListedPriceOverride" />
+                <div class="ico-help" title="WebListedPriceOverride">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="WebListedPriceOverride" disabled />
+            <span asp-validation-for="WebListedPriceOverride"></span>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-3">
+            <div class="label-wrapper">
+                <nop-label asp-for="WebListedProductId" />
+                <div class="ico-help" title="WebListedProductId">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="WebListedProductId" disabled />
+            <span asp-validation-for="WebListedProductId"></span>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    $(document).ready(function () {
+        var rentalStateId = $("#RentalStateId").data("rentalstateid");
+        $("#RentalStateId option[value=" + rentalStateId + "]").attr('selected', 'selected');
+
+        var ownerTypeId = $("#ownerTypeId").data("ownertypeid");
+        $("#ownerTypeId option[value=" + ownerTypeId + "]").attr('selected', 'selected');
+
+    })
+</script>

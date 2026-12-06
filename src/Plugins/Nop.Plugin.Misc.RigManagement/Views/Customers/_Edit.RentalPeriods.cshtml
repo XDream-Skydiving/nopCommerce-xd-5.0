@@ -1,0 +1,118 @@
+﻿@using Nop.Plugin.Misc.RigManagement.Enums
+@using Nop.Plugin.Misc.RigManagement.Models
+@using Nop.Plugin.Misc.RigManagement.Entities
+@using Nop.Plugin.Misc.RigManagement.Domain
+@using Nop.Plugin.Misc.RigManagement.Models.Popups
+@using System.Collections.Generic
+@using Nop.Web.Framework.Models
+@using Nop.Core
+
+@model IPagedList<RentalPeriod>
+
+<div class="card-body">
+
+    <table class="table" id="rentalPeriods">
+        <thead>
+            <tr>
+                <th scope="col">Start Date</th>
+                <th scope="col">End Date</th>
+                <th scope="col">Fee</th>
+                <th scope="col">Auto Renew</th>
+                <th scope="col">Xero Invoice</th>
+                <th scope="col">GC Payment</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null)
+            {
+                @foreach (var rentalPeriod in Model)
+                {
+
+                    <tr class="@(rentalPeriod.EndDate > DateTime.Now ? " table-primary" : "table-secondary")">
+
+                        <td data-order='@(rentalPeriod.StartDate.ToString("yyyy-MM-dd HH:mm"))'>
+                            @(rentalPeriod.StartDate.ToString("dd MMM yyyy"))
+                        </td>
+
+                        <td data-order='@(rentalPeriod.EndDate.ToString("yyyy-MM-dd HH:mm"))'>
+                            @(rentalPeriod.EndDate.ToString("dd MMM yyyy"))
+                        </td>
+
+                        <td>
+                            @rentalPeriod.RentalFee
+                            @if (rentalPeriod.LiabilityFee > 0)
+                            {
+                                <br />
+                                <span>Liability: @rentalPeriod.LiabilityFee</span>
+                            }
+                        </td>
+
+                        <td>
+                            @switch (rentalPeriod.RenewalType)
+                            {
+                                case (int)RenewalType.Weekly:
+                                    <span class="badge badge-warning">Weekly</span>
+                                    break;
+                                case (int)RenewalType.Monthly:
+                                    <span class="badge badge-info">Monthly</span>
+                                    break;
+                                case (int)RenewalType.Quarterly:
+                                    <span class="badge badge-primary">Quarterly</span>
+                                    break;
+                            }
+
+                            @* TODO: Show renewal info? *@
+                        </td>
+
+                        <td>
+                            @if (rentalPeriod.XeroInvoiceId.HasValue)
+                            {
+                                <a target="_blank" href='@($"https://go.xero.com/app/!JMLrp/invoicing/view/{@rentalPeriod.XeroInvoiceId}")'>
+                                    @rentalPeriod.XeroInvoiceName
+                                </a>
+                            }
+                        </td>
+
+                        <td>
+                            @rentalPeriod.GCPayment
+                            @rentalPeriod.GCMandate
+                        </td>
+
+                    </tr>
+                }
+            }
+        </tbody>
+        @if (Model.Count > 0)
+        {        
+            <tfoot>
+                <tr>
+                    <th scope="col">@Model.Select(t => t.StartDate).OrderBy(T => T).FirstOrDefault().ToShortDateString() </th>
+                    <th scope="col">@Model.OrderByDescending(t => t.StartDate).FirstOrDefault()?.EndDate.ToShortDateString()</th>
+                    <th scope="col">
+                        @Model.Sum(t => t.RentalFee)
+                        @if (Model.Sum(t => t.LiabilityFee) > 0)
+                        {
+                            <br />
+                            <span>Liability Fee: @Model.Sum(t => t.LiabilityFee)</span>
+                        }
+                    </th>
+                    <th scope="col"></th>
+                    <th scope="col"></th>
+                    <th scope="col"></th>
+                </tr>
+            </tfoot>
+        }
+    </table>
+
+</div>
+
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
+
+<script>
+    (function () {
+        new DataTable("#rentalPeriods", {
+            "ordering": false
+        });
+    })();
+</script>

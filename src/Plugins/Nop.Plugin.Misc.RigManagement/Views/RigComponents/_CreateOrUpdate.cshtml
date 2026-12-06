@@ -1,0 +1,70 @@
+﻿@model Nop.Plugin.Misc.RigManagement.Models.ViewRigComponentModel
+
+
+@{
+    var customer = await workContext.GetCurrentCustomerAsync();
+
+    const string hideInfoBlockAttributeName = "ComponentPage.RigComponentHideInfoBlock";
+    var hideInfoBlock = await genericAttributeService.GetAttributeAsync<bool>(customer, hideInfoBlockAttributeName, defaultValue: true);
+
+    const string hidePurchasingBlockAttributeName = "ComponentPage.RigComponentHidePurchasingBlock";
+    var hidePurchasingBlock = await genericAttributeService.GetAttributeAsync<bool>(customer, hidePurchasingBlockAttributeName, defaultValue: true);
+
+    const string hideSellingBlockAttributeName = "ComponentPage.RigComponentHideSellingBlock";
+    var hideSellingBlock = await genericAttributeService.GetAttributeAsync<bool>(customer, hideSellingBlockAttributeName, defaultValue: true);
+
+    const string hideMaintenanceBlockAttributeName = "ComponentPage.RigComponentHideMaintenanceBlock";
+    var hideMaintenanceBlock = await genericAttributeService.GetAttributeAsync<bool>(customer, hideMaintenanceBlockAttributeName, defaultValue: true);
+    
+    const string hideRentalCustomersBlockAttributeName = "ComponentPage.RigComponentHideRentalCustomersBlock";
+    var hideRentalCustomersBlock = await genericAttributeService.GetAttributeAsync<bool>(customer, hideRentalCustomersBlockAttributeName, defaultValue: true);
+
+
+    const string hideMoveRecordsBlockAttributeName = "ComponentPage.RigComponentHideMoveRecordsBlock";
+    var hideMoveRecordsBlock = await genericAttributeService.GetAttributeAsync<bool>(customer, hideMoveRecordsBlockAttributeName, defaultValue: true);
+
+}
+
+<div asp-validation-summary="All"></div>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="form-horizontal">
+
+            <nop-cards id="discount-cards">
+                <nop-card asp-name="rigcomponent-info" asp-icon="fas fa-info" asp-title="Rig Component Info"
+                          asp-hide-block-attribute-name="@hideInfoBlockAttributeName" asp-hide="@hideInfoBlock">
+                    @await Html.PartialAsync("~/Plugins/Misc.RigManagement/Views/RigComponents/_CreateOrUpdate.Info.cshtml", Model)
+                </nop-card>
+                <nop-card asp-name="rigcomponent-purchasing" asp-icon="fas fa-credit-card" asp-title="Purchasing Info"
+                          asp-hide-block-attribute-name="@hidePurchasingBlockAttributeName" asp-hide="@hidePurchasingBlock">
+                    @await Html.PartialAsync("~/Plugins/Misc.RigManagement/Views/RigComponents/_CreateOrUpdate.Purchasing.cshtml", Model)
+                </nop-card>
+                <nop-card asp-name="rigcomponent-selling" asp-icon="fa fa-gbp" asp-title="Selling Info"
+                          asp-hide-block-attribute-name="@hideSellingBlockAttributeName" asp-hide="@hideSellingBlock">
+                    @await Html.PartialAsync("~/Plugins/Misc.RigManagement/Views/RigComponents/_CreateOrUpdate.Selling.cshtml", Model)
+                </nop-card>
+                <nop-card asp-name="rigcomponent-maintenance" asp-icon="fas fa-wrench" asp-title="Scheduled Maintenance"
+                          asp-hide-block-attribute-name="@hideMaintenanceBlockAttributeName" asp-hide="@hideMaintenanceBlock">
+                    @await Html.PartialAsync("~/Plugins/Misc.RigManagement/Views/RigComponents/_CreateOrUpdate.Maintenance.cshtml", Model)
+                </nop-card>
+
+                <nop-card asp-name="rigcomponent-rentalcustomers" asp-icon="fas fa-filter" asp-title="Rental Customers"
+                          asp-hide-block-attribute-name="@hideRentalCustomersBlockAttributeName" asp-hide="@hideRentalCustomersBlock">
+                    @await Html.PartialAsync("~/Plugins/Misc.RigManagement/Views/RigComponents/_CreateOrUpdate.RentalCustomers.cshtml",
+                             Model)
+                </nop-card>
+
+                @if (Model != null && Model.Id > 0)
+                {
+                    <nop-card asp-name="rigcomponent-maintenance" asp-icon="fas fa-eye" asp-title="Inspection History"
+                              asp-hide-block-attribute-name="@hideMoveRecordsBlockAttributeName" asp-hide="@hideMoveRecordsBlock">
+                        @await Html.PartialAsync("~/Plugins/Misc.RigManagement/Views/RigComponents/_CreateOrUpdate.MoveRecords.cshtml", Model)
+                    </nop-card>
+                }
+
+
+            </nop-cards>
+        </div>
+    </div>
+</section>

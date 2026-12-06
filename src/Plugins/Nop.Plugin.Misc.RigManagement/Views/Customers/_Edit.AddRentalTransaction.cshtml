@@ -1,0 +1,55 @@
+﻿@using Nop.Plugin.Misc.RigManagement.Enums
+@model Nop.Plugin.Misc.RigManagement.Models.ViewCustomerModel
+
+@* @{
+    var customer = await workContext.GetCurrentCustomerAsync();
+
+    const string hideAddTransactionBlockAttributeName = "RentalCustomerPage.CustomerHideAddTransactionBlock";
+    var hideAddTransactionBlock = await genericAttributeService.GetAttributeAsync<bool>(customer, hideAddTransactionBlockAttributeName, defaultValue: false);
+
+} *@
+
+<h3>Add Transaction</h3>
+<form asp-controller="RigManagement" asp-action="AddCustomerRentalTransaction" id="customer-rental-transaction-form">
+
+    @* @if (ViewBag.Notification != null)
+    {
+        <div class="mb-3 alert alert-@ViewBag.NotificationLevel">@ViewBag.Notification</div>
+    } *@
+
+        <div class="form-group row">
+            <div class="col-md-3">
+                <div class="label-wrapper">
+                    <label for="rigId">Rig</label>
+
+                    @*<div class="ico-help" title="">
+                    <i class="fas fa-question-circle"></i>
+                    </div>*@
+                </div>
+            </div>
+            <div class="col-md-9">
+                <select class="form-control" name="rigId" id="rigId">
+                    @if (Model.Rigs != null && Model.Rigs.Any())
+                    {
+                        foreach (var rig in Model.Rigs)
+                        {
+                            <!option value="@rig.Id">
+                                @rig.Name
+                            </!option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <input type="hidden" value="@Model.Email" id="email" name="email" />
+
+            <div class="text-center col-12">
+                <button type="submit" id="AddCustomerRentalTransaction" name="AddCustomerRentalTransaction" class="btn btn-primary btn-search">
+                    <i class="fas fa-add"></i>
+                    Add
+                </button>
+            </div>
+        </div>
+
+
+</form>

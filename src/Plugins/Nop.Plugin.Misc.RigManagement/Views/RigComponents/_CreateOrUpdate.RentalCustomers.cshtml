@@ -1,0 +1,97 @@
+﻿@using Nop.Plugin.Misc.RigManagement.Enums
+@using Nop.Plugin.Misc.RigManagement.Models
+@using Nop.Plugin.Misc.RigManagement.Entities
+@using Nop.Plugin.Misc.RigManagement.Domain
+@using Nop.Plugin.Misc.RigManagement.Models.Popups
+@using System.Collections.Generic
+@using Nop.Web.Framework.Models
+@using Nop.Core
+
+@* @model List<ViewCustomerRentalItem> *@
+
+    @model ViewRigComponentModel
+
+<div class="card-body">
+
+    <button type="submit" onclick="javascript:OpenWindow('@(Url.Action("RentalItemCreatePopup", "RigManagement", new
+    {
+        ComponentId = Model.Id,
+        ComponentSN = Model.SerialNumber,
+        btnId = "btnRefreshRentalItems",
+        formId = "customerSection"
+    }))', 800, 600, true); return false;" class="btn btn-primary">
+        Add New Rental Customer
+    </button>
+    <button type="submit" id="btnRefreshRentalItems" style="display: none"></button>
+    <script>
+        $(document).ready(function () {
+            $('#btnRefreshRentalItems').click(function () {
+                console.log("btnRefreshRentalItems");
+                updateTable('#rentalItems');
+                //return false to don't reload a page
+                return false;
+            });
+        });
+    </script>
+
+    <table class="table" id="rentalItems">
+        <thead>
+            <tr>
+                <th scope="col">Customer</th>
+                <th scope="col">Start Date</th>
+                <th scope="col">End Date</th>
+                <th scope="col">Edit</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.RentalCustomers != null)
+            {
+                @foreach (var rentalItem in Model.RentalCustomers)
+                {
+                    <tr class="@(!rentalItem.EndDate.HasValue ? "table-success" : "")">
+                        <td>
+                            <a href="@Url.Action("EditCustomer", "RigManagement", new { @customerId = rentalItem.CustomerId })">
+                                @rentalItem.CustomerName
+                            </a>
+
+                        </td>
+
+                        <td data-order='@(rentalItem.StartDate?.ToString("yyyy-MM-dd HH:mm"))'>
+                            @(rentalItem.StartDate?.ToString("dd MMM yyyy HH:mm"))
+                        </td>
+
+                        <td data-order='@(rentalItem.EndDate?.ToString("yyyy-MM-dd HH:mm"))'>
+                            @(rentalItem.EndDate?.ToString("dd MMM yyyy HH:mm"))
+                        </td>
+
+                        <td>
+                            <button type="button" onclick="javascript:OpenWindow('@(Url.Action("RentalItemEditPopup", "RigManagement", new {
+                            Id = rentalItem.Id,
+                            btnId = "btnRefreshRentalItems",
+                            formId = "rigSection",
+                            ComponentId = rentalItem.ComponentId,
+                            ComponentSN = rentalItem.ComponentSN
+                                             }))', 800, 600, true); return false;"
+                                    class="btn btn-warning text-nowrap">
+                                Edit
+                            </button>
+                        </td>
+
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+
+</div>
+
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
+
+<script>
+    (function () {
+        new DataTable("#rentalItems", {
+            "ordering": false
+        });
+    })();
+</script>

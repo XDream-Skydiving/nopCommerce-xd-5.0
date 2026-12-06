@@ -1,0 +1,555 @@
+﻿@using Nop.Plugin.Misc.RigManagement.Enums;
+
+@model Nop.Plugin.Misc.RigManagement.Models.Popups.MoveInspectViewModel
+
+@{
+    var currentCustomer = await workContext.GetCurrentCustomerAsync();
+}
+
+@if (ViewBag.RefreshPage == true)
+{
+    <script>
+        window.opener.document.forms['@(Context.Request.Query["formId"])'].setAttribute("style", "filter: blur(2px);");
+        @* //window.opener.document.forms['@(Context.Request.Query["formId"])'].@(Context.Request.Query["btnId"]).click(); *@
+            window.opener.location.reload(false);
+        window.close();
+    </script>
+}
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="form-horizontal">
+            <div class="form-horizontal">
+                <div class="cards-group">
+                    <div class="card card-default card-popup">
+
+                        @if (!string.IsNullOrEmpty(Model.Notification))
+                        {
+                            <div class="card-body">
+                                <div class="alert alert-@Model.NotificationLevel">@Html.Raw(Model.Notification)</div>
+                            </div>
+                        }
+
+                        @if (Model.NotificationLevel != "success")
+                        {
+
+                            <input type="hidden" name="RigComponentId" value="@Model.RigComponentId" />
+                            <input type="hidden" id="MoveId" name="MoveId" value="@Model.Id" />
+
+                            <nop-card asp-name="rigcomponentmove-time" asp-icon="fas fa-info" asp-title="Time"
+                                      asp-hide-block-attribute-name="RigComponentMoveHideTimeBlock" asp-hide="false">
+                                <div class="card-body">
+
+                                    <div class="form-group row">
+                                        <div class="col-md-3">
+                                            <div class="label-wrapper">
+                                                <label for="rigComponentMoveType">Time Scale</label>
+                                                @*<div class="ico-help" title="">
+                                            <i class="fas fa-question-circle"></i>
+                                            </div>*@
+                                            </div>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <select class="form-control" id="rigComponentMoveType" name="MoveType" disabled="@(Model.IsComplete)">
+                                                <option selected value="now">Completed</option>
+                                                <option value="future">Planned</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group row " id="moveDateContainer">
+                                        @* @(Model.Id == 0 ? "d-none" : "") *@
+                                        <div class="col-md-3">
+                                            <div class="label-wrapper">
+                                                <label for="moveDate">Move Date</label>
+                                                @*<div class="ico-help" title="">
+                                            <i class="fas fa-question-circle"></i>
+                                            </div>*@
+                                            </div>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <nop-editor asp-for="MoveDate" /> @* Min set in JS below *@
+                                            @* <input id="MoveDate" type="date" min='@Model.MoveDateMin?.ToString("yyyy-MM-dd")' value="@Model.MoveDate" /> *@
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </nop-card>
+
+                            <nop-card asp-name="rigcomponentmove-fromto" asp-icon="fas fa-info" asp-title="Locations"
+                                      asp-hide-block-attribute-name="RigComponentMoveHideFromToBlock" asp-hide="false">
+                                <div class="card-body">
+
+                                    <div class="row">
+                                        <div class="col-md">
+                                            <h3>From</h3>
+
+                                            <div class="form-group row">
+                                                <div class="col-md-5">
+                                                    <div class="label-wrapper">
+                                                        <label for="rigFrom">Rig</label>
+                                                        @*<div class="ico-help" title="From Rig">
+                                                    <i class="fas fa-question-circle"></i>
+                                                    </div>*@
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <input type="hidden" name="RigFromId" id="rigFromId" value="@Model.RigFromId" />
+                                                    <input type="text" class="form-control" id="rigFrom" value="@(string.IsNullOrEmpty(Model.RigFromName) ? "No Rig" : Model.RigFromName)" readonly />
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group row">
+                                                <div class="col-md-5">
+                                                    <div class="label-wrapper">
+                                                        <label for="textFrom">From (text)</label>
+                                                        @*<div class="ico-help" title="From Text">
+                                                    <i class="fas fa-question-circle"></i>
+                                                    </div>*@
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <input type="text" class="form-control" id="textFrom" value="@(Model.FromText)" readonly />
+                                                </div>
+                                            </div>
+
+                                            @if (Model.ShowAADJumpCounter)
+                                            {
+                                                <div class="form-group row">
+                                                    <div class="col-md-5">
+                                                        <div class="label-wrapper">
+                                                            <label for="lastCount">Last AAD Count</label>
+                                                            @*<div class="ico-help" title="">
+                                                    <i class="fas fa-question-circle"></i>
+                                                    </div>*@
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-7">
+                                                        <input type="text" class="form-control" id="LatestRigFromAADJumpCount"
+                                                               value="@(Model.LatestRigFromAADJumpCount == null ? "N/A" : Model.LatestRigFromAADJumpCount)" readonly />
+                                                    </div>
+                                                </div>
+
+                                                <div class="form-group row" id="aadJumpCountPreviousRigContainer">
+                                                    <div class="col-md-5">
+                                                        <div class="label-wrapper">
+                                                            <label for="aadJumpCountPreviousRig">Current AAD Count</label>
+                                                            @*<div class="ico-help" title="">
+                                                    <i class="fas fa-question-circle"></i>
+                                                    </div>*@
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-7">
+                                                        @*<nop-editor asp-for="RigFromAADJumpCount"  />*@
+                                                        <input type="number" class="form-control" id="RigFromAADJumpCount" name="RigFromAADJumpCount" @(Model.LatestRigFromAADJumpCount == null ? "" : "required")
+                                                               min="@Model.LatestRigFromAADJumpCount" value="@Model.RigFromAADJumpCount" @(Model.LatestRigFromAADJumpCount == null && Model.ComponentTypeId == (int)ComponentType.MainCanopy ? "readonly" : "") />
+                                                    </div>
+                                                </div>
+
+                                                <div class="form-group row">
+                                                    <div class="col-md-5">
+                                                        <div class="label-wrapper">
+                                                            <label for="lastCount">Jump Increment</label>
+                                                            @*<div class="ico-help" title="">
+                                                    <i class="fas fa-question-circle"></i>
+                                                    </div>*@
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-7">
+                                                        <input type="number" class="form-control" id="jumpIncrement" name="JumpIncrement"
+                                                               value="@(Model.JumpIncrement)"
+                                                               placeholder="@(Model.LatestRigFromAADJumpCount == null ? "" : "Calculated")"
+                                                        @(Model.LatestRigFromAADJumpCount != null ? "readonly" : "") />
+                                                    </div>
+                                                </div>
+                                            }
+                                        </div>
+                                        <div class="col-md">
+                                            <h3>To</h3>
+
+                                            <div class="form-group row" id="rigToContainer">
+                                                <div class="col-md-5">
+                                                    <div class="label-wrapper">
+                                                        <label for="rigTo">Rig</label>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <input type="hidden" name="RigToId" id="rigToId" value="@Model.RigToId" />
+                                                    <input type="text" autocomplete="off" class="form-control" id="rigTo" value="@Model.RigToName"
+                                                           data-search-rig-url="@Url.Action("SearchRigByName", "RigManagement", new { rigName = "ABC369", componentTypeId = @Model.ComponentTypeId })" />
+                                                </div>
+                                            </div>
+                                            <div class="spinner-border d-none" role="status" id="rigToResultsLoading">
+                                                <span class="sr-only">Loading...</span>
+                                            </div>
+                                            <div class="d-none" data-searchable-results data-results-table="rigTo">
+                                                <table class="table rigToTable">
+                                                    <thead>
+                                                        <tr>
+                                                            <th scope="col">Rig Name</th>
+                                                            <th scope="col">Container S/N</th>
+                                                            @* <th scope="col">Has @((ComponentType)@Model.ComponentTypeId)</th> *@
+                                                            <th scope="col">Action</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody></tbody>
+                                                </table>
+                                            </div>
+
+                                            <div class="form-group row">
+                                                <div class="col-md-5">
+                                                    <div class="label-wrapper">
+                                                        <label for="LocationText">Location Text</label>
+                                                        @*<div class="ico-help" title="Location Text">
+                                                    <i class="fas fa-question-circle"></i>
+                                                    </div>*@
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-7">
+                                                    <input type="text" class="form-control" name="LocationText" value="@Model.LocationText" />
+                                                </div>
+                                            </div>
+
+                                            @if (Model.ShowAADJumpCounter)
+                                            {
+                                                <div class="form-group row" id="aadJumpCountRigToContainer">
+                                                    <div class="col-md-5">
+                                                        <div class="label-wrapper">
+                                                            <label for="aadJumpCountRigTo">AAD Jump Count @* (<span id="latestRigToAADJumpCount">N/A</span>) *@</label>
+                                                            @*<div class="ico-help" title="Location Text">
+                                                    <i class="fas fa-question-circle"></i>
+                                                    </div>*@
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-7">
+                                                        @*<nop-editor asp-for="RigToAADJumpCount" />*@
+                                                        <input type="number" class="form-control"
+                                                               id="aadJumpCountRigTo" name="RigToAADJumpCount" value="@Model.RigToAADJumpCount"
+                                                        @(Model.ComponentTypeId == (int)ComponentType.AAD ? "readonly" : "")
+                                                               placeholder="@((Model.ComponentTypeId == (int)ComponentType.AAD) ? "Enter in 'From'" : "")" />
+                                                    </div>
+                                                </div>
+                                            }
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </nop-card>
+
+                            <nop-card asp-name="rigcomponentmove-inspection" asp-icon="fas fa-info" asp-title="Inspection"
+                                      asp-hide-block-attribute-name="RigComponentMoveHideInspectionBlock" asp-hide="false">
+                                <div class="card-body">
+
+                                    <div class="form-group row" id="isServiceableContainer">
+                                        <div class="col-md-3">
+                                            <div class="label-wrapper">
+                                                <label for="IsServiceable">Serviceable</label>
+
+                                                @*<div class="ico-help" title="">
+                                            <i class="fas fa-question-circle"></i>
+                                            </div>*@
+                                            </div>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <input type="checkbox" class="check-box" asp-for="IsServiceable" checked="@(Model.IsServiceable)" />
+
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group row" id="AccessoriesContainer">
+                                        <div class="col-md-3">
+                                            <div class="label-wrapper">
+                                                <label for="Accessories">Accessories</label>
+
+                                                @*<div class="ico-help" title="">
+                                            <i class="fas fa-question-circle"></i>
+                                            </div>*@
+                                            </div>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <input type="text" class="form-control" id="Accessories" name="Accessories" value="@Model.Accessories"
+                                                   placeholder="@Model.Accessories" />
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group row" id="inspectionNotesContainer">
+                                        <div class="col-md-3">
+                                            <div class="label-wrapper">
+                                                <label for="inspectionNotes">Inspection Notes & Work Done</label>
+
+                                                @*<div class="ico-help" title="">
+                                            <i class="fas fa-question-circle"></i>
+                                            </div>*@
+                                            </div>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <input type="text" class="form-control" id="inspectionNotes" name="InspectionNotes" value="@Model.InspectionNotes"
+                                                   placeholder="@Model.LastInspectionNotes" />
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group row" id="isRelineContainer">
+                                        <div class="col-md-3">
+                                            <div class="label-wrapper">
+                                                <label for="IsReline">Relined?</label>
+
+                                                @*<div class="ico-help" title="">
+                                            <i class="fas fa-question-circle"></i>
+                                            </div>*@
+                                            </div>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <input type="checkbox" class="check-box" asp-for="IsReline" checked="@(Model.IsReline)" />
+
+                                        </div>
+                                    </div>
+
+                                    @if (Model.ShowLineTrim)
+                                    {
+                                        <div class="form-group row" id="LineTrimContainer">
+                                            <div class="col-md-3">
+                                                <div class="label-wrapper">
+                                                    <label for="LineTrim">Line Trim</label>
+
+                                                    @*<div class="ico-help" title="">
+                                            <i class="fas fa-question-circle"></i>
+                                            </div>*@
+                                                </div>
+                                            </div>
+                                            <div class="col-md-9">
+                                                <input type="text" class="form-control" id="LineTrim" name="LineTrim" value="@Model.LineTrim"
+                                                       placeholder="@Model.LastLineTrim" />
+                                            </div>
+                                        </div>
+                                    }
+
+                                    <div class="form-group row">
+                                        <div class="col-md-3">
+                                            <div class="label-wrapper">
+                                                <label for="StaffMember">Actioned By</label>
+
+                                                @*<div class="ico-help" title="">
+                                            <i class="fas fa-question-circle"></i>
+                                            </div>*@
+                                            </div>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <select class="form-control" name="StaffMember" id="staffMember">
+                                                <option value="" id="emptyUser" disabled></option>
+                                                @if (Model.AdminUsers != null && Model.AdminUsers.Any())
+                                                {
+                                                    foreach (var adminUser in Model.AdminUsers)
+                                                    {
+
+                                                        <!option value="@adminUser.Id" 
+                                                                @(Model.StaffMember.HasValue ? (adminUser.Id == Model.StaffMember ? "selected" : "") : (adminUser.Id == currentCustomer.Id ? "selected" : "")) >
+                                                            @adminUser.FullName
+                                                        </!option>
+                                                    }
+                                                }
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group row">
+                                        <div class="col-md-3">
+                                            <div class="label-wrapper">
+                                                <label for="reason">Reason</label>
+
+                                                @*<div class="ico-help" title="">
+                                            <i class="fas fa-question-circle"></i>
+                                            </div>*@
+                                            </div>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <input type="text" class="form-control" id="reason" name="Reason" value="@Model.Reason" />
+
+                                            <span class="badge badge-info" role="button" data-reasonQuickPick="Rental Return">Rental Return</span>
+                                            <span class="badge badge-info" role="button" data-reasonQuickPick="Rental Start">Rental Start</span>
+                                            <span class="badge badge-info" role="button" data-reasonQuickPick="Inspection">Inspection</span>
+                                            <span class="badge badge-info" role="button" data-reasonQuickPick="Initial Entry">Initial Entry</span>
+                                            <span class="badge badge-info" role="button" data-reasonQuickPick="Reserve Repack">Reserve Repack</span>
+
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </nop-card>
+
+                        }
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<script>
+
+    $(document).on('click', '[data-reasonquickpick]', function () {
+        var self = $(this);
+        $("#reason").val($(self).data("reasonquickpick"));
+    });
+
+    $('#RigFromAADJumpCount').on('keyup keypress blur change paste click input', function (e) {
+        updateJumpIncrement();
+    });
+
+    function updateJumpIncrement() {
+        var newCount = $("#RigFromAADJumpCount").val();
+        var oldCount = $("#LatestRigFromAADJumpCount").val();
+        if (newCount == "") {
+            $("#jumpIncrement").val("");
+        } else {
+            var increment = newCount - oldCount;
+            $("#jumpIncrement").val(increment);
+        }
+
+    }
+
+    $(document).ready(function () {
+
+
+        $('#MoveDate').data('kendoDatePicker').min(@(Model.MoveDateMin?.ToString("yyyy-MM-dd")));
+
+        //var moveType = $("#rigComponentMoveType").val();
+        //var isEdit = ($("#MoveId").val() > 0);
+
+        //console.log(moveType, isEdit);
+
+        //$("#moveDateContainer").removeClass("d-none");
+        //if (moveType == "now" && !isEdit) {
+        //console.log("new now record, hiding");
+        //$("#moveDateContainer").addClass("d-none");
+        //}
+    });
+
+    $("#rigComponentMoveType").change(function () {
+        var moveType = $("#rigComponentMoveType").val();
+        var rigToId = $("#rigToId").val();
+        var rigFromId = $("#rigFromId").val();
+        var isEdit = ($("#MoveId").val() > 0);
+        console.log(isEdit);
+
+        if (moveType == "future") {
+            $("#aadJumpCountRigToContainer").addClass("d-none");
+            $("#aadJumpCountPreviousRigContainer").addClass("d-none");
+            $("#isServiceableContainer").addClass("d-none");
+            $("#inspectionNotesContainer").addClass("d-none");
+            $("#rigFromContainer").addClass("d-none");
+            
+
+            $("#emptyUser").removeAttr('disabled', 'disabled');
+            $("#staffMember").val(emptyUser);
+        } else {
+            $("#MoveDate").val('@(DateTime.Today.ToString("dd/MM/yyyy"))');
+
+            $("#isServiceableContainer").removeClass("d-none");
+            $("#inspectionNotesContainer").removeClass("d-none");
+            $("#rigFromContainer").removeClass("d-none");
+
+            $("#aadJumpCountPreviousRigContainer").removeClass("d-none");
+            $("#aadJumpCountRigToContainer").removeClass("d-none");
+            $("#emptyUser").attr('disabled', 'disabled');
+            $("#staffMember").val(@currentCustomer.Id);
+
+
+            //if (!isEdit) {
+            //$("#moveDateContainer").addClass("d-none"); //if we're editing a record, we might want to keep the old date
+            //}
+        }
+
+    });
+
+    $("#rigTo").on('input', function () {
+        var input = $(this);
+        var inputValue = input.val();
+
+        //Default to empty until selected
+        $("#rigToId").val('');
+        $("#rigTo").css('color', 'red');
+        $("#aadJumpCountRigTo").val(""); //empty
+        $("#aadJumpCountRigTo").removeAttr('required');
+
+        var searchActionUrl = input.data('search-rig-url');
+
+        callOnce(function () {
+
+            if (inputValue == "") {
+                $("div[data-results-table='rigTo']").addClass("d-none");
+                $("#rigToResultsLoading").addClass("d-none");
+                return;
+            }
+
+            $("div[data-results-table='rigTo']").addClass("d-none");
+            $("#rigToResultsLoading").removeClass("d-none");
+
+            $.get(searchActionUrl.replace("ABC369", inputValue), function (resp) {
+                $("#rigToResultsLoading").addClass("d-none");
+                $("div[data-results-table='rigTo']").removeClass("d-none");
+                $("div[data-results-table='rigTo'] tbody").html('');
+                resp.forEach(function (rig) {
+                    $("div[data-results-table='rigTo'] tbody").append("<tr class=" + (rig.HasMain ? 'main' : 'nomain') + "><th>" +
+                        rig.Name + "</th><td>" + rig.ContainerSN + "</td>" +
+                        "<td><input type='button' class='btn btn-primary' value='Select' data-selectRig data-rigName='" + rig.Name + "' data-rigId='" + rig.RigId + "' data-hasMain='" + rig.HasMain + "' data-latestRigAADJumpCount='" + rig.LatestRigFromAADJumpCount + "' /></td></tr>");
+                });
+
+                $(document).off('click', '[data-selectrig]');
+                $(document).on('click', '[data-selectrig]', function () {
+                    var self = $(this);
+                    var rigId = self.data("rigid");
+                    var rigName = self.data("rigname");
+                    var hasMain = self.data("hasmain");
+                    var latestRigToAADJumpCount = self.data("latestrigaadjumpcount");
+
+                    //console.log(self, rigId, rigName, hasMain, latestRigToAADJumpCount);
+
+                    $("#aadJumpCountRigTo").val(""); //empty
+                    if (hasMain) {
+                        console.log("hasMain", $("#aadJumpCountRigTo"), latestRigToAADJumpCount);
+                        $("#aadJumpCountRigTo").attr("placeholder", latestRigToAADJumpCount); //Use this as min validation??
+                    } else {
+                        console.log("noMain", $("#aadJumpCountRigTo"), latestRigToAADJumpCount);
+                        $("#aadJumpCountRigTo").val(latestRigToAADJumpCount);
+                    }
+
+                    //If new rig == current rig, set input field to from rig current AAD count (user entered). Priority over above
+                    if (rigId == @(Model.RigFromId ?? -1) ) {
+                        //not moving, same AAD count as the "out"
+                        console.log("sameRig", $("#aadJumpCountRigTo"), latestRigToAADJumpCount);
+                        $("#aadJumpCountRigTo").val($("#RigFromAADJumpCount").val());
+                    }
+
+
+                    $("#rigTo").val(rigName);
+                    $("#rigToId").val(rigId);
+                    $("#rigTo").css('color', 'green');
+
+                    $("#aadJumpCountRigTo").attr('required', 'required');
+
+                    $("#aadJumpCountRigToContainer").removeClass("d-none");
+                    $("div[data-results-table='rigTo']").addClass("d-none");
+                    $("div[data-results-table='rigTo'] tbody").html('');
+                });
+
+            });
+
+        });
+
+    });
+
+    function callOnce(func, within = 500, timerId = null) {
+        window.callOnceTimers = window.callOnceTimers || {};
+        if (timerId == null)
+            timerId = func;
+        var timer = window.callOnceTimers[timerId];
+        clearTimeout(timer);
+        timer = setTimeout(() => func(), within);
+        window.callOnceTimers[timerId] = timer;
+    }
+
+</script>

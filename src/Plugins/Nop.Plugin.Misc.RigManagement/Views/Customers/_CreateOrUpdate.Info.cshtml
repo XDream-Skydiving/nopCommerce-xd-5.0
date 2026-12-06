@@ -1,0 +1,135 @@
+﻿@model Nop.Plugin.Misc.RigManagement.Models.ViewCustomerModel
+
+@using Newtonsoft.Json
+
+<div class="card-body">
+
+    <form asp-controller="RigManagement" asp-action="EditCustomer" id="customer-form">
+
+    <div class="form-group row">
+        <div class="col-md-3">
+            <nop-label asp-for="Email" />
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="Email" />
+            <span asp-validation-for="Email"></span>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-3">
+            <nop-label asp-for="FirstName" />
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="FirstName" />
+            <span asp-validation-for="FirstName"></span>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-3">
+            <nop-label asp-for="LastName" />
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="LastName" />
+            <span asp-validation-for="LastName"></span>
+        </div>
+    </div>
+    @if (Model.PhoneEnabled)
+    {
+        <div class="form-group row">
+            <div class="col-md-3">
+                <nop-label asp-for="Phone" />
+            </div>
+            <div class="col-md-9">
+                <nop-editor asp-for="Phone" />
+                <span asp-validation-for="Phone"></span>
+            </div>
+        </div>
+    }   
+
+    <div class="form-group row">
+        <div class="col-md-3">
+            <nop-label asp-for="AdminComment" />
+        </div>
+        <div class="col-md-9">
+            <nop-textarea asp-for="AdminComment" />
+            <span asp-validation-for="AdminComment"></span>
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <div class="col-md-3">
+            <nop-label asp-for="ActiveWaiting" />
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="ActiveWaiting" />
+            <span asp-validation-for="ActiveWaiting"></span>
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <div class="col-md-3">
+            <nop-label asp-for="DDMandate" />
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="DDMandate" />
+            <span asp-validation-for="DDMandate"></span>
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <div class="col-md-3">
+            <nop-label asp-for="FreshdeskTicket" />
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="FreshdeskTicket" />
+            <span asp-validation-for="FreshdeskTicket"></span>
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <div class="col-md-3">
+            <nop-label asp-for="XeroSyncEmailAddress" />
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="XeroSyncEmailAddress" />
+            <span asp-validation-for="XeroSyncEmailAddress"></span>
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <div class="col-md-3">
+            <nop-label asp-for="WaitingListAddedDate" />
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="WaitingListAddedDate" />
+            <span asp-validation-for="WaitingListAddedDate"></span>
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <div class="col-md-3">
+            <nop-label asp-for="DepositHeld" />
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="DepositHeld" />
+            <span asp-validation-for="DepositHeld"></span>
+        </div>
+    </div>
+
+    <hr />
+
+    @if (Model.CustomerAttributes.Count > 0)
+    {
+        @await Html.PartialAsync("~/Plugins/Misc.RigManagement/Views/Customers/_CustomerAttributes.cshtml", Model.CustomerAttributes)
+    }
+
+    <button type="submit" name="save-continue" class="btn btn-primary">
+        <i class="far fa-save"></i>
+        @T("Admin.Common.SaveContinue")
+    </button>
+
+    </form>
+
+</div>
+
+<nop-alert asp-alert-id="statesAlert" asp-alert-message="@T("Admin.Common.Alert.States.Failed")" />

@@ -1,0 +1,51 @@
+﻿@model Nop.Plugin.Misc.RigManagement.Models.Popups.RentalItemViewModel
+@{
+    Layout = "_AdminPopupLayout";
+
+    //page title
+    ViewBag.PageTitle = $"Update Rental Item {Model.RigName}";
+}
+
+<form asp-controller="RigManagement" asp-action="RentalItemEditPopup"
+      asp-route-rentalItemId="@Context.Request.Query["rentalItemId"]"
+      asp-route-btnId="@Context.Request.Query["btnId"]"
+      asp-route-formId="@Context.Request.Query["formId"]">
+    <section class="content">
+        <div class="container-fluid">
+            <div class="content-header clearfix">
+                <h1 class="float-left">
+                    Edit Rental 
+                    @Model.ComponentSN
+                </h1>
+            </div>
+            <div class="form-horizontal">
+                <nop-cards id="rentalitem-cards">
+                    @await Html.PartialAsync("~/Plugins/Misc.RigManagement/Views/Shared/_CreateOrUpdate.RentalItem.cshtml", Model)
+                </nop-cards>
+            </div>
+            <div class="content-footer">
+                <div class="float-right">
+                    @if (Model.NotificationLevel != "success")
+                    {
+                        <button type="submit" name="save" class="btn btn-primary">
+                            <i class="far fa-save"></i>
+                            @T("Admin.Common.Save")
+                        </button>
+
+                        @* <button type="submit" name="DeleteRentalItem" class="btn btn-danger">
+                            <i class="far fa-trash-alt"></i>
+                            Delete
+                        </button> *@
+                    }
+                    @if (Model.NotificationLevel == "success")
+                    {
+                        <button type="button" name="close" class="btn btn-primary" onclick="window.close();">
+                            <i class="far fa-times-circle"></i>
+                            Close
+                        </button>
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+</form>

@@ -1,0 +1,125 @@
+﻿@using Nop.Plugin.Misc.RigManagement.Enums
+@model Nop.Plugin.Misc.RigManagement.Models.ViewCustomerModel
+
+
+<form asp-controller="RigManagement" asp-action="EditCustomer" id="customer-form">
+
+    @if (ViewBag.Notification != null)
+    {
+        <div class="mb-3 alert alert-@ViewBag.NotificationLevel">@ViewBag.Notification</div>
+    }
+
+    @* <div class="form-group row">
+
+        <div class="col-md-3">
+            <div class="label-wrapper">
+                <label>Name</label>
+
+            </div>
+        </div>
+        <div class="col-md-9">
+            <span>@Model.Name</span>
+        </div>
+
+    </div>
+
+    <div class="form-group row">
+
+        <div class="col-md-3">
+            <div class="label-wrapper">
+                <label>Email</label>
+
+            </div>
+        </div>
+        <div class="col-md-9">
+            <span>@Model.Email</span>
+        </div>
+
+    </div> *@
+
+    <div class="form-group row">
+
+        <div class="col-md-3">
+            <div class="label-wrapper">
+                <label>Rental Ticket Balance</label>
+
+            </div>
+        </div>
+        <div class="col-md-9">
+            <span>@Model.TicketBalance</span>
+        </div>
+
+    </div>
+
+    <div class="form-group row">
+
+        <div class="col-md-3">
+            <div class="label-wrapper">
+                <label>Rental Count</label>
+
+            </div>
+        </div>
+        <div class="col-md-9">
+            <span>@Model.RentalCount</span>
+        </div>
+
+    </div>
+
+    <div class="form-group row">
+
+        <div class="col-md-3">
+            <div class="label-wrapper">
+                <label>Pack Job Count</label>
+
+            </div>
+        </div>
+        <div class="col-md-9">
+            <span>@Model.PackJobCount</span>
+        </div>
+
+    </div>
+
+    <div class="form-group row">
+
+        <div class="col-md-3">
+            <div class="label-wrapper">
+                <label>Wise Id</label>
+
+            </div>
+        </div>
+        <div class="col-md-9">
+            <div class="input-group">
+                <label>@Model.WiseId</label> &nbsp;
+                @* <input type="number" name="wiseId" value="@(Model.WiseId)" /> *@ 
+                @* <button type="submit" name="btnSetWiseId" id="btnSetWiseId" class="btn btn-primary">
+                Set Wise ID
+            </button>  *@
+                <button type="submit" name="btnFindWiseId" id="btnFindWiseId" class="btn btn-primary">
+                    Find Wise ID
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="form-group row">
+
+        <div class="col-md-3">
+            <div class="label-wrapper">
+                <label>Payout</label>
+
+            </div>
+        </div>
+        <div class="col-md-9">
+
+            <input type="number" step="0.01" name="packjobBalance" value="@(Model.PackJobBalance)" />
+            <button type="submit" name="btnSendPayout" id="btnSendPayout" class="btn btn-primary" onclick="return confirm('This will send money to the Wise recipient. Are you sure?');">
+                Send Payout
+            </button>
+
+        </div>
+
+    </div>
+
+</form>

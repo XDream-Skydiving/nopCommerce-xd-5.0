@@ -1,0 +1,350 @@
+﻿@using Nop.Plugin.Misc.RigManagement.Enums
+@model Nop.Plugin.Misc.RigManagement.Models.ViewRigComponentModel
+
+@{
+    var searchUrl = $"/admin/rig-management/search-component-sn/{Model.Id}/[serialNumber]";
+}
+
+<div class="card-body" style='@(Model.OwnerType == (int)OwnerType.XDream ? "border-left: 5px solid #36B5EE;" : "")'>
+    @if (ViewBag.Notification != null)
+    {
+        <div class="mb-3 alert alert-@ViewBag.NotificationLevel">@ViewBag.Notification</div>
+    }
+
+    <div class="form-group row">
+
+        @if (Model != null && Model.Id > 0)
+        {
+            <div class="col-md-3">
+                <div class="label-wrapper">
+                    <label>Current Location</label>
+                    <div class="ico-help" title="OwnerType">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-9">
+                @{
+                    var currentMove = Model.RigComponentMoveRecords?.FirstOrDefault(t => t.IsCurrent);
+                    if (currentMove != null)
+                    {
+                        if (currentMove.RigToId.HasValue)
+                        {
+                            <a href="@Url.Action("EditRig", "RigManagement", new {rigId = currentMove.RigToId})">@currentMove.RigToFriendlyName</a>
+
+                        }
+                        else
+                        {
+                            <span>@currentMove.LocationText</span>
+                        }
+                    }
+                }
+            </div>
+        }
+    </div>
+
+    <div class="form-group row">
+        <div class="col-md-3">
+            <div class="label-wrapper">
+                <nop-label asp-for="ComponentTypeId" />
+                <div class="ico-help" title="Type">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <select class="form-control" name="ComponentTypeId" id="componentTypeId" data-componentTypeId="@Model.ComponentTypeId">
+                <option value="0">Container</option>
+                <option value="1">Reserve Canopy</option>
+                <option value="2">Main Canopy</option>
+                <option value="3">AAD</option>
+                <option value="4">Accessory</option>
+            </select>
+            <span asp-validation-for="ComponentTypeId"></span>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-3">
+            <div class="label-wrapper">
+                <nop-label asp-for="ModelName" />
+                <div class="ico-help" title="ModelName">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="ModelName" />
+            <span asp-validation-for="ModelName"></span>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-3">
+            <div class="label-wrapper">
+                <nop-label asp-for="ModelSizeType" />
+                <div class="ico-help" title="ModelSizeType">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="ModelSizeType" />
+            <span asp-validation-for="ModelSizeType"></span>
+        </div>
+    </div>
+
+    @if (Model != null && Model.Id != null && Model.Id > 0 && Model.ComponentTypeId != null)
+    {
+
+        @if (Model.ComponentTypeId == (int)ComponentType.MainCanopy)
+        {
+            <div class="form-group row">
+                <div class="col-md-3">
+                    <div class="label-wrapper">
+                        <nop-label asp-for="MainCanopyPackVolumeId" />
+                        <div class="ico-help" title="Type">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-9">
+                    <select class="form-control" name="MainCanopyPackVolumeId" id="MainCanopyPackVolumeId" data-componentTypeId="@Model.MainCanopyPackVolumeId">
+                        <option value="" id=""></option>
+                        @if (Model.AvailablePackVolumes != null && Model.AvailablePackVolumes.Any())
+                        {
+                            @if (Model.AvailablePackVolumes.Any())
+                            {
+                            foreach (var volume in Model.AvailablePackVolumes)
+                            {
+
+                                <!option @(volume.Id == Model.MainCanopyPackVolumeId ? "selected" : "") value="@volume.Id">
+                                    @volume.Name (@volume.DefaultCanopies)
+                                </!option>
+                            }
+                            }
+                        }
+                    </select>
+                    <span asp-validation-for="MainCanopyPackVolumeId"></span>
+                </div>
+            </div>
+        }
+
+        @if (Model.ComponentTypeId == (int)ComponentType.Container)
+        {
+            <div class="form-group row">
+                <div class="col-md-3">
+                    <div class="label-wrapper">
+                        <label>Container Pack Volumes</label>
+                        <div class="ico-help" title="Type">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-9">
+
+                    <ul id="containerPackVolumes">
+
+                        @foreach (var containerVolume in Model.AvailablePackVolumes)
+                        {
+                            <li>
+                                <input type="checkbox" name="SelectedContainerPackVolumeIds" checked="@(Model.SelectedContainerPackVolumeIds.Contains(containerVolume.Id))"
+                                       value="@containerVolume.Id" id="container_packvolume_@containerVolume.Id" />
+                                <label for="container_packvolume_@containerVolume.Id" title="@containerVolume.DefaultCanopies">@containerVolume.Name</label>
+                            </li>
+                        }
+
+                    </ul>
+
+                </div>
+            </div>
+        }
+    }
+    <div class="form-group row">
+        <div class="col-md-3">
+            <div class="label-wrapper">
+                <nop-label asp-for="SerialNumber" />
+                <div class="ico-help" title="SerialNumber">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9  missing-highlighted">
+            <nop-editor asp-for="SerialNumber" />
+            <span asp-validation-for="SerialNumber"></span>
+            <div id="SerialNumberDuplicateCheck" style="color: red;"></div>
+            <div id="searchUrl" data-search-url="@searchUrl"></div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-3">
+            <div class="label-wrapper">
+                <nop-label asp-for="DOM" />
+                <div class="ico-help" title="@T("Plugins.RigManagement.RigComponents.Fields.DOM")">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9  missing-highlighted">
+            <nop-editor asp-for="DOM" />
+            <span asp-validation-for="DOM"></span>
+            <span>Adding a DOM for an AAD will set the next maintenance date</span>
+        </div>
+    </div>
+    <div id="containerPanel">
+        <div class="form-group row">
+            <div class="col-md-3">
+                <div class="label-wrapper">
+                    <nop-label asp-for="HarnessMLW" />
+                    <div class="ico-help" title="HarnessMLW">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-9  missing-highlighted">
+                <nop-editor asp-for="HarnessMLW" />
+                <span asp-validation-for="HarnessMLW"></span>
+            </div>
+        </div>
+        <div class="form-group row">
+            <div class="col-md-3">
+                <div class="label-wrapper">
+                    <nop-label asp-for="HarnessSize" />
+                    <div class="ico-help" title="HarnessSize">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-9  missing-highlighted">
+                <nop-editor asp-for="HarnessSize" />
+                <span asp-validation-for="HarnessSize"></span>
+            </div>
+        </div>
+    </div>
+    <div id="mainCanopyPanel">
+        <div class="form-group row">
+            <div class="col-md-3">
+                <div class="label-wrapper">
+                    <nop-label asp-for="LineType" />
+                    <div class="ico-help" title="LineType">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-9  missing-highlighted">
+                <nop-editor asp-for="LineType" />
+                <span asp-validation-for="LineType"></span>
+            </div>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-3">
+            <div class="label-wrapper">
+                <nop-label asp-for="Colours" />
+                <div class="ico-help" title="Colours">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9 missing-highlighted">
+            <nop-editor asp-for="Colours" />
+            <span asp-validation-for="Colours"></span>
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <div class="col-md-3">
+            <div class="label-wrapper">
+                <nop-label asp-for="Accessories" />
+                <div class="ico-help" title="Accessories">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            
+            <input type="text" value="@Model.Accessories" disabled />
+            <input type="hidden" name="Accessories" value="@Model.Accessories" />
+            
+            <span>Now recorded per move transaction</span>
+
+            @* <nop-editor asp-for="Accessories" /> *@
+            @* <span asp-validation-for="Accessories"></span> *@
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <div class="col-md-3">
+            <div class="label-wrapper">
+                <nop-label asp-for="AdminComment" />
+                <div class="ico-help" title="AdminComment">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <nop-textarea asp-for="AdminComment" />
+            <span asp-validation-for="AdminComment"></span>
+        </div>
+    </div>
+
+</div>
+<script>
+
+    $(document).ready(function () {
+        var componentTypeId = $("#componentTypeId").data("componenttypeid");
+        $("#componentTypeId option[value=" + componentTypeId + "]").attr('selected', 'selected');
+
+        var ownerTypeId = $("#ownerTypeId").data("ownertypeid");
+        $("#ownerTypeId option[value=" + ownerTypeId + "]").attr('selected', 'selected');
+
+        showHidePanels();
+
+        $("#componentTypeId").change(function () {
+            showHidePanels();
+        })
+
+    })
+
+    $("#SerialNumber").blur(function () {
+        $("#SerialNumberDuplicateCheck").html(""); //Clear previous message
+        var searchActionUrl = $("#searchUrl").data('search-url');
+
+        var input = $(this);
+        var inputValue = input.val();
+        $.get(searchActionUrl.replace("[serialNumber]", inputValue), function (resp) {
+            if (typeof resp !== 'undefined') {
+                $("#SerialNumberDuplicateCheck").html('Possible duplicate SN <a target="_blank" href="/Admin/RigManagement/Component/Edit/' + resp + '">' + inputValue + '</a>');
+            }
+        });
+    });
+
+    function showHidePanels() {
+        var componentType = $("#componentTypeId").val();
+
+        if (componentType == @((int)ComponentType.Container)) {
+            $('#containerPanel').showElement();
+            $('#mainCanopyPanel').hideElement();
+        }
+        else if (componentType == @((int)ComponentType.MainCanopy)) {
+            $('#mainCanopyPanel').showElement();
+            $('#containerPanel').hideElement();
+        }
+        else {
+            $('#containerPanel').hideElement();
+            $('#mainCanopyPanel').hideElement();
+        }
+    }
+
+</script>
+
+<style type="text/css">
+    #containerPackVolumes {
+        padding-left: 0;
+    }
+
+        #containerPackVolumes li {
+            list-style: none;
+            display: block;
+            float: left;
+            margin-left: 15px;
+        }
+</style>

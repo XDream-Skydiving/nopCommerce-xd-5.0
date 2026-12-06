@@ -1,0 +1,66 @@
+﻿@model Nop.Plugin.Misc.RigManagement.Models.RigManagementIndexModel
+@{
+    Layout = "_AdminLayout";
+    NopHtml.SetActiveMenuItemSystemName("Rig Management Plugin");
+}
+
+
+<link rel="stylesheet" href="~/lib_npm/ionicons/css/ionicons.min.css" />
+
+<div class="content-header">
+    <div class="d-flex flex-row justify-content-between">
+
+        <h1>
+            Rig Management Reports
+        </h1>
+
+    </div>
+</div>
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="row">
+                    <div class="col-md-12">
+
+                        <div class="card card-primary card-outline">
+                            <div class="card-header with-border clearfix">
+                                <div class="card-title"><i class="far fa-chart-bar"></i> Rig Management Reports</div>
+                                <div class="card-tools float-right">
+                                    <button type="button" class="btn btn-tool" data-card-widget="collapse"> <i class="fas fa-minus"></i> </button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card card-primary card-outline">
+                            <div class="card-header with-border clearfix">
+                                <div class="card-title"><i class="fas fa-parachute-box"></i> TBA</div>
+                                <div class="card-tools float-right">
+                                    <button type="button" class="btn btn-tool" data-card-widget="collapse"> <i class="fas fa-minus"></i> </button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
+<script>
+    (function() {
+        new DataTable("#rigsTable");
+    })();
+</script>

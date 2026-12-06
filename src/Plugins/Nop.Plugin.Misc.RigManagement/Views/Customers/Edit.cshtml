@@ -1,0 +1,73 @@
+﻿@model Nop.Plugin.Misc.RigManagement.Models.ViewCustomerModel
+@{
+    ViewBag.PageTitle = $"{Model.FullName} - Rental Customer";
+    Layout = "_AdminLayout";
+    NopHtml.SetActiveMenuItemSystemName("ListRentalCustomers");
+
+    const string hideInfoBlockAttributeName = "CustomerPage.HideInfoBlock";
+    var customer = await workContext.GetCurrentCustomerAsync();
+    var hideInfoBlock = await genericAttributeService.GetAttributeAsync<bool>(customer, hideInfoBlockAttributeName);
+
+    const string hideRentalInfoBlockAttributeName = "CustomerPage.HideRentalInfoBlock";
+    var hideRentalInfoBlock = await genericAttributeService.GetAttributeAsync<bool>(customer, hideRentalInfoBlockAttributeName);
+
+    const string hideRentalTransactionsBlockAttributeName = "CustomerPage.HideRentalTransactionsBlock";
+    var hideRentalTransactionsBlock = await genericAttributeService.GetAttributeAsync<bool>(customer, hideRentalTransactionsBlockAttributeName, defaultValue: true);
+
+    const string hideRentalPeriodsBlockAttributeName = "CustomerPage.HideRentalPeriodsBlock";
+    var hideRentalPeriodsBlock = await genericAttributeService.GetAttributeAsync<bool>(customer, hideRentalPeriodsBlockAttributeName, defaultValue: true);
+
+    const string hideRentalItemsBlockAttributeName = "CustomerPage.HideRentalItemsBlock";
+    var hideRentalItemsBlock = await genericAttributeService.GetAttributeAsync<bool>(customer, hideRentalItemsBlockAttributeName, defaultValue: true);
+
+    const string hideAddRentalTransactionBlockAttributeName = "CustomerPage.HideAddRentalTransactionBlock";
+    var hideAddRentalTransactionBlock = await genericAttributeService.GetAttributeAsync<bool>(customer, hideAddRentalTransactionBlockAttributeName, defaultValue: true);
+}
+<link rel="stylesheet" href="~/lib_npm/ionicons/css/ionicons.min.css" />
+
+<nop-antiforgery-token />
+
+<div class="content-header clearfix">
+    <h1 class="float-left">
+        View Customer - @Model.FullName
+        <small>
+            <i class="fas fa-arrow-circle-left"></i>
+            <a asp-action="ListCustomers">Back to customer list</a>
+        </small>
+    </h1>
+</div>
+
+<section class="content" id="customerSection">
+    <div class="container-fluid">
+        <div class="form-horizontal">
+            <nop-cards id="customer-cards">
+                @if (Model != null)
+                {
+                    <nop-card asp-name="customer-info" asp-icon="fas fa-info" asp-title="@T("Admin.Customers.Customers.Info")" asp-hide-block-attribute-name="@hideInfoBlockAttributeName" asp-hide="@hideInfoBlock" asp-advanced="false">
+                        @await Html.PartialAsync("~/Plugins/Misc.RigManagement/Views/Customers/_CreateOrUpdate.Info.cshtml", Model)
+                    </nop-card>
+
+                    <nop-card asp-name="rental-periods" asp-icon="fas fa-calendar-alt" asp-title="Rental Periods" asp-hide-block-attribute-name="@hideRentalPeriodsBlockAttributeName" asp-hide="@hideRentalPeriodsBlock" asp-advanced="true">
+                        @await Html.PartialAsync("~/Plugins/Misc.RigManagement/Views/Customers/_Edit.RentalPeriods.cshtml", Model.RentalPeriods)
+                    </nop-card>
+
+                    <nop-card asp-name="rental-items" asp-icon="fas fa-box" asp-title="Rental Items" asp-hide-block-attribute-name="@hideRentalItemsBlockAttributeName" asp-hide="@hideRentalItemsBlock" asp-advanced="true">
+                        @await Html.PartialAsync("~/Plugins/Misc.RigManagement/Views/Customers/_Edit.RentalItems.cshtml", Model)
+                    </nop-card>
+
+                    <nop-card asp-name="customer-RentalInfo" asp-icon="fas fa-info" asp-title="Customer Rental Info" asp-hide-block-attribute-name="@hideRentalInfoBlockAttributeName" asp-hide="@hideRentalInfoBlock" asp-advanced="false">
+                        @await Html.PartialAsync("~/Plugins/Misc.RigManagement/Views/Customers/_Edit.RentalInfo.cshtml", Model)
+                    </nop-card>
+
+                    <nop-card asp-name="rental-transactions" asp-icon="fas fa-exchange-alt" asp-title="Rental Transactions" asp-hide-block-attribute-name="@hideRentalTransactionsBlockAttributeName" asp-hide="@hideRentalTransactionsBlock" asp-advanced="true">
+                        <div class="card-body">
+                        @await Html.PartialAsync("~/Plugins/Misc.RigManagement/Views/Customers/_Edit.RentalTransactions.cshtml", Model.RentalTransactions)
+
+                        @await Html.PartialAsync("~/Plugins/Misc.RigManagement/Views/Customers/_Edit.AddRentalTransaction.cshtml", Model)
+                        </div>
+                    </nop-card>
+                }
+            </nop-cards>
+        </div>
+    </div>
+</section>

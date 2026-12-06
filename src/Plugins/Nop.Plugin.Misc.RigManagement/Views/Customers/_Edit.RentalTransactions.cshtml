@@ -1,0 +1,134 @@
+﻿@using Nop.Plugin.Misc.RigManagement.Enums
+@using Nop.Plugin.Misc.RigManagement.Models
+@using Nop.Plugin.Misc.RigManagement.Entities
+@using Nop.Plugin.Misc.RigManagement.Domain
+@using Nop.Plugin.Misc.RigManagement.Models.Popups
+@using System.Collections.Generic
+
+@model List<RentalTransactions>
+
+@* <div class="card-body"> *@
+
+    <table class="table" id="rentalTransactions">
+        <thead>
+            <tr>
+                <th scope="col">Rig</th>
+                <th scope="col">Type</th>
+                <th scope="col">Start Time</th>
+                <th scope="col">End Time</th>
+                <th scope="col">State</th>
+                <th scope="col">Transaction</th>
+                <th scope="col">Balance</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null)
+            {
+                @foreach (var transaction in Model)
+                {
+
+                    var rowClass = "";
+                    switch (transaction.TransactionType)
+                    {
+                        case (int)TransactionType.PackJob:
+                            rowClass = "table-primary"; break;
+                        case (int)TransactionType.Rental:
+                            rowClass = "table-secondary"; break;
+                        case (int)TransactionType.Payment:
+                            rowClass = "table-success"; break;
+                        case (int)TransactionType.Payout:
+                            rowClass = "table-danger"; break;
+                    }
+
+
+                    <tr class="@rowClass">
+                        <th>
+                            <a href="@Url.Action("EditRig", "RigManagement", new { @rigId = transaction.RigId })">
+                                @transaction.RigName
+                            </a>
+                        </th>
+
+                        <td>
+                            <span title="@transaction.TxId">
+                                @((TransactionType)transaction.TransactionType)
+                            </span>
+
+                        </td>
+
+                        <td data-order='@(transaction.TransactionStartDate.ToString("yyyy-MM-dd HH:mm"))'>
+                            @(transaction.TransactionStartDate.ToString("dd MMM yyyy HH:mm"))
+                        </td>
+
+                        <td data-order='@(transaction.TransactionEndDate.HasValue ? transaction.TransactionEndDate.Value.ToString("yyyy-MM-dd HH:mm") : "")'>
+                            @(transaction.TransactionEndDate.HasValue ? transaction.TransactionEndDate.Value.ToString("dd MMM yyyy HH:mm") : "-")
+
+                        @if (!transaction.TransactionEndDate.HasValue && transaction.TransactionType == (int)TransactionType.Payout)
+                        {
+                            <form asp-controller="RigManagement" asp-action="ConfirmPayout" >
+                                <input type="hidden" name="txId" value="@transaction.Id" />
+                                <input type="hidden" name="customerId" value="@transaction.CustomerId" />
+                                <button type="submit" name="btnConfirmPayout" id="btnConfirmPayout" class="btn btn-primary">
+                                    Payout Sent
+                                </button>
+                            </form>
+                        }
+                        </td>
+
+                        <td>
+                            @((TransactionState)transaction.TransactionState)
+                        </td>
+
+                        <td>
+                            @{
+                                @switch (transaction.TransactionType)
+                                {
+                                    case (int)TransactionType.Payout:
+                                        <span>@transaction.Amount?.ToString("£0.00")</span>
+                                        break;
+                                    case (int)TransactionType.Payment:
+                                        <span>£@transaction.Amount</span>
+                                        <span>(@transaction.TicketChange.ToString("+0;-#"))</span>
+                                        break;
+                                    case (int)TransactionType.Rental:
+                                        <span>@transaction.TicketChange.ToString("+0;-#")</span>
+                                        break;
+                                    case (int)TransactionType.PackJob:
+                                        <span>@transaction.Amount?.ToString("£0.00")</span>
+                                        break;
+                                }
+                            }
+
+                            @* <span>£@transaction.Amount</span>
+                    <br />
+                    <span>@transaction.TicketChange.ToString("+0;-#")</span> *@
+
+                        </td>
+                        <td>
+                            @if (transaction.TransactionType == (int)TransactionType.PackJob || transaction.TransactionType == (int)TransactionType.Payout)
+                            {
+                                <span>£@transaction.PackjobBalance</span>
+                            }
+                            else
+                            {
+                                <span>@transaction.TicketBalance</span>
+                            }
+                        </td>
+
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+
+    @* </div> *@
+
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
+
+<script>
+    (function () {
+        new DataTable("#rentalTransactions", {
+            "ordering": false
+        });
+    })();
+</script>

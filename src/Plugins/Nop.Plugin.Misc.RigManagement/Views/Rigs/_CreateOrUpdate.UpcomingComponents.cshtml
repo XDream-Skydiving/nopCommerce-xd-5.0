@@ -1,0 +1,78 @@
+﻿@using Nop.Plugin.Misc.RigManagement.Enums
+@using Nop.Plugin.Misc.RigManagement.Models.Popups
+@model Nop.Plugin.Misc.RigManagement.Models.ViewRigModel
+
+
+<div class="card-body">
+
+    <table class="table" id="upcomingRigComponentsTable">
+        <thead>
+            <tr>
+                <th scope="col">Type</th>
+                <th scope="col">S/N</th>
+                <th scope="col">Name</th>
+                <th scope="col">Model Size Type</th>
+                <th scope="col">DOM</th>
+                <th scope="col">Next Service Date</th>
+                <th scope="col">Upcoming Events</th>
+                <th scope="col">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.UpcomingRigComponents != null && Model.UpcomingRigComponents.Any())
+            {
+                foreach (var rigComponent in Model.UpcomingRigComponents)
+                {
+                    <tr>
+                        <th><span class="badge badge-info">@(((ComponentType)rigComponent.ComponentTypeId).ToString())</span></th>
+                        <th>@rigComponent.SerialNumber</th>
+                        <td>@rigComponent.ModelName</td>
+                        <td>@rigComponent.ModelSizeType</td>
+                        <td>@(rigComponent.DOM.HasValue ? rigComponent.DOM.Value.ToShortDateString() : "N/A")</td>
+                        <td>@rigComponent.NextMaintenanceDate</td>
+                        <td>
+                            @if (rigComponent.UpcomingEvents != null && rigComponent.UpcomingEvents.Any())
+                            {
+                                foreach (var upcomingEvent in rigComponent.UpcomingEvents)
+                                {
+
+                                    if (upcomingEvent.RigToId == Model.RigId)//Move In Upcoming Event
+                                    {
+                                        <span class="badge badge-success" title="@(upcomingEvent.MoveDate.HasValue ? upcomingEvent.MoveDate : "N/A")">
+                                            From @(upcomingEvent.PreviousRigComponentRigMove.RigToId.HasValue ?
+                                           Html.Raw("<a class='text-white' href='" + @Url.Action("EditRig", "RigManagement", new { @rigId = upcomingEvent.PreviousRigComponentRigMove.RigToId }) + "' target='_blank'>#" + upcomingEvent.PreviousRigComponentRigMove.RigToId + "</a>")
+                                           : "N/A")
+                                            (@(upcomingEvent.MoveDate.HasValue ? upcomingEvent.MoveDate.Value.ToShortDateString() : "N/A"))
+                                        </span>
+                                    }
+
+                                    if (upcomingEvent.RigToId != Model.RigId)//Move Out Upcoming Event
+                                    {
+                                        <span class="badge badge-success" title="@(upcomingEvent.MoveDate.HasValue ? upcomingEvent.MoveDate : "N/A")">To @(upcomingEvent.RigToId.HasValue ? Html.Raw("<a class='text-white' href='" + @Url.Action("EditRig", "RigManagement", new { @rigId = upcomingEvent.RigToId }) + "' target='_blank'>#" + upcomingEvent.RigToId + "</a>") : "N/A") (@(upcomingEvent.MoveDate.HasValue ? upcomingEvent.MoveDate.Value.ToShortDateString() : "N/A"))</span>
+                                    }
+
+                                }
+                            }
+                            else
+                            {
+                                <span class="badge badge-primary">None</span>
+                            }
+                        </td>
+                        <td>
+                            <a type="button" class="btn btn-primary btn-sm" href="@Url.Action("EditRigComponent", "RigManagement", new { @rigComponentId = rigComponent.ComponentId })">Edit</a>
+
+                            <button type="submit" onclick="javascript:OpenWindow('@(Url.Action("ComponentMoveEditPopup", "RigManagement", new {
+                                                Id = rigComponent.ComponentMoveId
+                                            }))', 800, 600, true); return false;"
+                                    class="btn btn-warning btn-sm text-nowrap">
+                                Edit / Complete Move
+                            </button>
+
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+
+</div>

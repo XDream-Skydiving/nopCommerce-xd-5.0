@@ -1,0 +1,260 @@
+﻿@using Nop.Plugin.Misc.RigManagement.Enums
+@model Nop.Plugin.Misc.RigManagement.Models.ViewRigsModel
+@{
+    ViewBag.PageTitle = $"Rigs";
+    Layout = "_AdminLayout";
+    NopHtml.SetActiveMenuItemSystemName("ListRigs");
+}
+
+@{
+    const string hideSearchBlockAttributeName = "Rigs.HideSearchBlock";
+}
+
+<link rel="stylesheet" href="~/lib_npm/ionicons/css/ionicons.min.css" />
+
+<form asp-controller="RigManagement" asp-action="ListRigs" method="post">
+    <div class="content-header">
+        <div class="d-flex flex-row justify-content-between">
+
+            <h1>
+                Rigs
+            </h1>
+            <div class="float-right">
+
+                <a asp-action="AddRig" class="btn btn-primary">
+                    <i class="fas fa-plus-square"></i>
+                    New Rig
+                </a>
+            </div>
+
+        </div>
+    </div>
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-12">
+
+                    <div class="card card-default card-search">
+                        <div class="card-body">
+                            <div class="row search-row" data-hideAttribute="@hideSearchBlockAttributeName">
+                                <div class="search-text">@T("Admin.Common.Search")</div>
+                                <div class="icon-search"><i class="fas fa-search" aria-hidden="true"></i></div>
+                                <div class="icon-collapse"><i class="far fa-angle-up" aria-hidden="true"></i></div>
+                            </div>
+
+
+                            <div class="search-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group row">
+                                            <div class="col-md-4">
+                                                <nop-label asp-for="OwnerType" />
+                                            </div>
+                                            <div class="col-md-8">
+                                                <select class="form-control" name="OwnerType" id="searchOwnerType" data-value="@Model.OwnerType">
+                                                    <option value="0">XDream</option>
+                                                    <option value="2">Customer</option>
+                                                    <option value="-1">All</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-md-6">
+
+                                        <div class="form-group row">
+                                            <div class="col-md-4">
+                                                <nop-label asp-for="Sold" />
+                                            </div>
+                                            <div class="col-md-8">
+                                                <select class="form-control" name="Sold" id="soldType" data-value="@Model.Sold">
+                                                    <option value="">All</option>
+                                                    <option value="No">No</option>
+                                                    <option value="Yes">Yes</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="text-center col-12">
+                                        <button type="submit" id="SearchRigs" name="SearchRigs" class="btn btn-primary btn-search">
+                                            <i class="fas fa-search"></i>
+                                            @T("Admin.Common.Search")
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="card card-primary card-outline">
+                                <div class="card-header with-border clearfix">
+                                    <div class="card-title"><i class="fas fa-parachute-box"></i> Rigs</div>
+                                    @*<div class="card-tools float-right">
+                                    <button type="button" class="btn btn-tool" data-card-widget="collapse"> <i class="fas fa-minus"></i> </button>
+                                </div>*@
+                                </div>
+                                <div class="card-body">
+                                    <table class="table" id="rigsTable">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col" title="Location">Loc</th>
+                                                <th scope="col">Name</th>
+                                                <th scope="col">Repack</th>
+                                                <th scope="col">Harness</th>
+                                                <th scope="col" title="Container Size">Cont</th>
+                                                <th scope="col">Canopy</th>
+                                                <th scope="col" title="Short Term Rental">SR</th>
+                                                <th scope="col" title="Long Term Rental">LR</th>
+                                                @* <th scope="col">Edit</th> *@
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @if (Model.Rigs != null)
+                                            {
+                                                @foreach (var rig in Model.Rigs)
+                                                {
+                                                    <tr>
+                                                        <td>
+                                                            @if (rig.CurrentRentalCustomerId.HasValue || rig.CurrentRentalEndDate.HasValue)
+                                                            {
+                                                                <a href="@Url.Action("EditCustomer", "RigManagement", new { @customerId = rig.CurrentRentalCustomerId })"
+                                                                   title="@rig.CurrentRentalCustomerName">
+                                                                    @rig.CurrentRentalCustomerName.Split(" ").FirstOrDefault()
+                                                                </a>
+                                                                <br />
+                                                                @if (rig.CurrentRentalEndDate.HasValue)
+                                                                {
+                                                                    @if (rig.CurrentRentalIsEnding.HasValue && rig.CurrentRentalIsEnding.Value)
+                                                                    {
+                                                                        <span class="badge badge-warning" title="Expected return date">@rig.CurrentRentalEndDate.Value.ToString("dd/MM/yyyy")</span>
+                                                                    }
+                                                                    else
+                                                                    {
+                                                                        <span class="badge badge-danger" title="Renewal date">@rig.CurrentRentalEndDate.Value.ToString("dd/MM/yyyy")</span>
+                                                                    }
+                                                                }
+                                                                else
+                                                                {
+                                                                    <span class="badge badge-warning" title="No CurrentRentalEndDate found">Unknown</span>
+                                                                }
+                                                                
+                                                            }
+                                                            else
+                                                            {
+                                                                <span class="badge badge-success">Available</span>
+                                                            }
+
+                                                        </td>
+                                                        <td>
+
+                                                            <a href="@Url.Action("EditRig", "RigManagement", new { @rigId = rig.Id })" title="@rig.ContainerSerialNumber">
+                                                                @rig.Name
+                                                            </a>
+                                                        </td>
+                                                        <td data-order="@rig.RepackDueDate?.ToString("yyyy-MM-dd")">
+                                                            <div title="@(rig.RepackDueDate.HasValue ? (rig.RepackDueDate.Value - DateTime.Now).TotalDays.ToString("00") : "")"
+                                                                 class="badge @(rig.RepackDueDate.HasValue && rig.RepackDueDate.Value > DateTime.Now ? rig.RepackDueDate.Value > DateTime.Now.AddMonths(1) ? "badge-success" : "badge-warning" : "badge-danger")">
+                                                                @rig.RepackDueDate?.ToString("dd/MM/yyyy")
+                                                            </div>
+                                                        </td>
+
+                                                        <td>
+                                                            <span title="@rig.HarnessSize">
+                                                                @if (rig.HarnessMLW.HasValue)
+                                                                {
+                                                                    @($"{rig.HarnessMLW.Value}\"")
+                                                                }
+                                                            </span>
+                                                        </td>
+                                                        <td data-order="@rig.PackVolumeSizeIndex">
+                                                            <span title="@rig.PackVolumeRange">@rig.ContainerSize</span>
+                                                        </td>
+                                                        <td data-order='@(!String.IsNullOrEmpty(rig.MainCanopySize) ? rig.MainCanopySize : rig.PlannedMainCanopySize)'>
+                                                            <span title="">@rig.MainCanopyModel @rig.MainCanopySize</span>
+                                                            @if (!String.IsNullOrEmpty(rig.PlannedMainCanopyModel))
+                                                            {
+                                                                <br />
+                                                                <span class="badge badge-warning">@rig.PlannedMainCanopyModel @rig.PlannedMainCanopySize</span>
+                                                            }
+                                                        </td>
+                                                        <td data-order="@rig.ShortRentListed">
+                                                            @if (rig.ShortRentListed)
+                                                            {
+                                                                <i class="fas fa-check true-icon" nop-value="true"></i>
+                                                            }
+                                                            else
+                                                            {
+                                                                <i class="fas fa-times false-icon" nop-value="false"></i>
+                                                            }
+                                                        </td>
+                                                        <td data-order="@rig.RentListed">
+                                                            @if (rig.RentListed)
+                                                            {
+                                                                <i class="fas fa-check true-icon" nop-value="true"></i>
+                                                            }
+                                                            else
+                                                            {
+                                                                <i class="fas fa-times false-icon" nop-value="false"></i>
+                                                            }
+                                                        </td>
+                                                        @* <td>
+                                                            <a class="btn btn-default" href="@Url.Action("EditRig", "RigManagement", new { @rigId = rig.Id })">
+                                                                <i class="fas fa-pencil-alt"></i>
+                                                                Edit
+                                                            </a>
+                                                        </td> *@
+                                                    </tr>
+                                                }
+                                            }
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+</form>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
+<script>
+    (function() {
+
+        $(".child-control").click(function() {
+            var rigId = $(this).data("rigid");
+            $("#subRigComponents-" + rigId).toggleClass("d-none");
+        });
+
+        new DataTable("#rigsTable", {
+            pageLength: 50,
+            lengthMenu: [50, 100, 250],
+            order: [[4, 'asc'], [3, 'asc']]
+        });
+    })();
+
+    $(document).ready(function() {
+
+        var searchOwnerTypeId = $("#searchOwnerType").data("value");
+        if (searchOwnerTypeId !== "") {
+            $("#searchOwnerType option[value=" + searchOwnerTypeId + "]").attr('selected', 'selected');
+        }
+
+        var soldTypeId = $("#soldType").data("value");
+        if (soldTypeId !== "") {
+            $("#soldType option[value=" + soldTypeId + "]").attr('selected', 'selected');
+        }
+
+    });
+</script>

@@ -1,0 +1,11 @@
+﻿{
+  "Group": "Misc",
+  "FriendlyName": "Rig Management",
+  "SystemName": "Misc.RigManagement",
+  "Version": "1.1",
+  "SupportedVersions": [ "5.00" ],
+  "Author": "Joe Connolly",
+  "DisplayOrder": 1,
+  "FileName": "Nop.Plugin.Misc.RigManagement.dll",
+  "Description": "Management CRM for Skydiving Rigs"
+}

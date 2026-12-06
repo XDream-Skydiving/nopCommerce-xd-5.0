@@ -1,0 +1,216 @@
+﻿@using Nop.Plugin.Misc.RigManagement.Enums
+
+@model Nop.Plugin.Misc.RigManagement.Models.ViewRigComponentModel
+
+@{
+    var statusColour = "white";
+    var statusMatchColour = "white";
+    switch ((SupplierOrderStatus)Model.SupplierOrderStatus)
+    {
+        case SupplierOrderStatus.Planned:
+            statusColour = "orange";
+            if (Model.RecievedDate.HasValue)
+                statusMatchColour = "red";
+            break;
+        case SupplierOrderStatus.InProduction:
+            statusColour = "lightgreen";
+            if (Model.RecievedDate.HasValue)
+                statusMatchColour = "red";
+            break;
+        case SupplierOrderStatus.CompleteAwaitingPayment:
+            statusColour = "red";
+            if (Model.RecievedDate.HasValue)
+                statusMatchColour = "red";
+            break;
+        case SupplierOrderStatus.Complete:
+            statusColour = "green";
+            if (!Model.RecievedDate.HasValue)
+                statusMatchColour = "red";
+            break;
+    }
+
+}
+
+<div class="card-body" style="border-left: 5px solid @statusColour; border-right: 5px solid @statusMatchColour;">
+
+    
+
+    <div class="form-group row">
+        <div class="col-md">
+            <div class="label-wrapper">
+                <nop-label asp-for="StockValue" />
+                <div class="ico-help" title="StockValue">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="StockValue" />
+            <span asp-validation-for="StockValue"></span>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md">
+            <div class="label-wrapper">
+                <nop-label asp-for="CustomerInsuranceValue" />
+                <div class="ico-help" title="CustomerInsuranceValue">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="CustomerInsuranceValue" />
+            <span asp-validation-for="CustomerInsuranceValue"></span>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md">
+            <div class="label-wrapper">
+                <nop-label asp-for="VATFreeValue" />
+                <div class="ico-help" title="VATFreeValue">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="VATFreeValue" />
+            <span asp-validation-for="VATFreeValue"></span>
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <div class="col-md">
+            <div class="label-wrapper">
+                <nop-label asp-for="PurchaseDate" />
+                <div class="ico-help" title="PurchaseDate">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="PurchaseDate" />
+            <span asp-validation-for="PurchaseDate"></span>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md">
+            <div class="label-wrapper">
+                <nop-label asp-for="PurchasedFrom" />
+                <div class="ico-help" title="PurchasedFrom">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="PurchasedFrom" />
+            <span asp-validation-for="PurchasedFrom"></span>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md">
+            <div class="label-wrapper">
+                <nop-label asp-for="PurchasePrice" />
+                <div class="ico-help" title="PurchasePrice">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="PurchasePrice" />
+            <span asp-validation-for="PurchasePrice"></span>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md">
+            <div class="label-wrapper">
+                <nop-label asp-for="SupplierOrderNo" />
+                <div class="ico-help" title="SupplierOrderNo">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="SupplierOrderNo" />
+            <span asp-validation-for="SupplierOrderNo"></span>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md">
+            <div class="label-wrapper">
+                <nop-label asp-for="XeroBillLink" />
+                <div class="ico-help" title="XeroBillLink">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="XeroBillLink" />
+            <span asp-validation-for="XeroBillLink"></span>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-3">
+            <div class="label-wrapper">
+                <nop-label asp-for="SupplierOrderStatus" />
+                <div class="ico-help" title="Type">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <select asp-for="SupplierOrderStatus" class="form-control" name="SupplierOrderStatus" >
+                <option value="0">Planned</option>
+                <option value="1">In Production</option>
+                <option value="2">Complete - Awaiting Payment</option>
+                <option value="3">Complete</option>
+            </select>
+            <span asp-validation-for="SupplierOrderStatus"></span>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md">
+            <div class="label-wrapper">
+                <nop-label asp-for="RequiredDate" />
+                <div class="ico-help" title="RequiredDate">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="RequiredDate" />
+            <span asp-validation-for="RequiredDate"></span>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md">
+            <div class="label-wrapper">
+                <nop-label asp-for="ExpectedDate" />
+                <div class="ico-help" title="ExpectedDate">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="ExpectedDate" />
+            <span asp-validation-for="ExpectedDate"></span>
+            <span>Adding an expected date will set supplier order status to In Production</span>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md">
+            <div class="label-wrapper">
+                <nop-label asp-for="RecievedDate" />
+                <div class="ico-help" title="RecievedDate">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="RecievedDate" />
+            <span asp-validation-for="RecievedDate"></span>
+            <span>Adding a received date will set supplier order status to Complete</span>
+        </div>
+    </div>
+
+
+</div>

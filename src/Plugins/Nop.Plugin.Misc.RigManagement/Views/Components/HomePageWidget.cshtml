@@ -1,0 +1,87 @@
+﻿@model Nop.Plugin.Misc.RigManagement.Models.RigManagementIndexModel
+
+@using Nop.Core
+@inject Nop.Services.Common.IGenericAttributeService genericAttributeService
+@inject IWorkContext workContext
+
+@{
+    const string cardId = "nopcommerce-rig-management-card";
+    const string hideCardAttributeName = "HideRigManagementCard";
+    var hideCard = await genericAttributeService.GetAttributeAsync<bool>(await workContext.GetCurrentCustomerAsync(), hideCardAttributeName);
+}
+
+<div class="card card-primary card-outline @if(hideCard){<text>collapsed-card</text>}" id="@cardId">
+    <div class="card-header with-border clearfix">
+        <div class="card-title">
+            <i class="far fa-chart-bar"></i>
+            Rig Management
+        </div>
+        <div class="card-tools float-right">
+            <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                @if (hideCard)
+                {
+                    <text><i class="fas fa-plus"></i></text>
+                }
+                else
+                {
+                    <text><i class="fas fa-minus"></i></text>
+                }
+            </button>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="row">
+
+
+            <div class="col-lg-3 col-6">
+                <a asp-controller="RigManagement" asp-action="ListRigs" class="small-box bg-teal">
+                    <div class="inner">
+                        <h3>@Model.TotalRigs</h3>
+                        <p>Rental Rigs</p>
+                    </div>
+                    <div class="icon">
+                        <i class="ion ion-plane"></i>
+                    </div>
+                    <div class="small-box-footer">
+                        Manage
+                        <i class="fa fa-arrow-circle-right"></i>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-lg-3 col-6">
+                <a asp-controller="RigManagement" asp-action="ListRigComponents" class="small-box bg-teal">
+                    <div class="inner">
+                        <h3>@Model.TotalRigComponents</h3>
+                        <p>Rental Components</p>
+                    </div>
+                    <div class="icon">
+                        <i class="ion ion-cloud"></i>
+                    </div>
+                    <div class="small-box-footer">
+                        Manage
+                        <i class="fa fa-arrow-circle-right"></i>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-lg-3 col-6">
+                <a asp-controller="RigManagement" asp-action="ListCustomers" class="small-box bg-teal">
+                    <div class="inner">
+                        <h3>@Model.TotalCustomers</h3>
+                        <p>Customers</p>
+                    </div>
+                    <div class="icon">
+                        <i class="ion ion-ios-person"></i>
+                    </div>
+                    <div class="small-box-footer">
+                        Manage
+                        <i class="fa fa-arrow-circle-right"></i>
+                    </div>
+                </a>
+            </div>
+
+
+        </div>
+    </div>
+</div>

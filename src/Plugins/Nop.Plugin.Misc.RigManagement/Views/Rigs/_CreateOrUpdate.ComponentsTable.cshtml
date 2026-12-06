@@ -1,0 +1,263 @@
+﻿@using Nop.Plugin.Misc.RigManagement.Enums
+@using Nop.Plugin.Misc.RigManagement.Models
+@using Nop.Plugin.Misc.RigManagement.Entities
+@using Nop.Plugin.Misc.RigManagement.Models.Popups
+
+@* @model Nop.Core.IPagedList<Nop.Plugin.Misc.RigManagement.Entities.MinimalRigComponent> *@
+@model ViewRigComponentsTable
+
+<div class="card-body">
+
+    @if (Model.ShowComponentTypeFilter)
+    {
+        <div class="row">
+            <div class="col-md-2 mt-2 mb-2">
+                <select class="form-control" id="@($"{Model.TableId}Type")">
+                    @foreach (int i in Enum.GetValues(typeof(ComponentType)))
+                    {
+                        if (i != Model.SelectedAvailableRigComponentType)
+                        {
+                            <option value="@i">@(((ComponentType)i).ToString())</option>
+                        }
+                        if (i == Model.SelectedAvailableRigComponentType)
+                        {
+                            <option value="@i" selected>@(((ComponentType)i).ToString())</option>
+                        }
+                    }
+                </select>
+            </div>
+        </div>
+    }
+
+    <table class="table" id="@Model.TableId">
+        <thead>
+            <tr>
+                <th scope="col">Location</th>
+                <th scope="col">Model &amp; S/N</th>
+                <th scope="col">Size</th>
+                <th scope="col">DOM &amp; Colours</th>
+                <th scope="col">Status</th>
+                @* <th scope="col">Inspections (Last, Total)</th> *@
+                @* <th scope="col">Stock Value</th> *@
+                <th scope="col">List Price</th>
+                <th scope="col" data-dt-order="disable">Edit</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null)
+            {
+                @foreach (var rigComponent in Model.RigComponents)
+                {
+                    <tr>
+
+                        <td>
+                            @if(rigComponent.CurrentRigId.HasValue){
+                                <a style="@(string.IsNullOrEmpty(rigComponent.RigLocationCustomer) ? "" : "font-weight: bold;")" 
+                                   href="@Url.Action("EditRig", "RigManagement", new {rigId = rigComponent.CurrentRigId})"
+                                   title="@rigComponent.RigLocationCustomer">
+                                    @rigComponent.RigLocation
+                                </a>
+                                <br />
+                            }
+                            @rigComponent.Location
+
+
+                            @if (rigComponent.UpcomingEvents != null && rigComponent.UpcomingEvents.Any())
+                            {
+                                foreach (var upcomingEvent in rigComponent.UpcomingEvents)
+                                {
+
+                                    if (upcomingEvent.RigToId == Model.RigId)//Move In Upcoming Event
+                                    {
+                                        <br />
+
+                                        <button type="submit" title="@(upcomingEvent.MoveDate.HasValue ? upcomingEvent.MoveDate : "No date set")"
+                                                onclick="javascript:OpenWindow('@(Url.Action("ComponentMoveEditPopup", "RigManagement", new {
+                                                Id = upcomingEvent.Id,
+                                                btnId = "btnRefreshMoveRecords",
+                                                formId = "rigForm"
+                                            }))', 800, 600, true); return false;"
+                                                class="btn btn-warning text-nowrap">
+                                                @* Does this duplicate the fact that it's on this page in the first place? *@
+                                            @Html.Raw(upcomingEvent.RigToId.HasValue ? $"To {upcomingEvent.RigToFriendlyName} <br />" : "")
+                                            @upcomingEvent.LocationText
+                                        </button>
+                                    }
+
+                                    if (upcomingEvent.RigToId != Model.RigId)//Move Out Upcoming Event
+                                    {
+                                        @* <span class="badge badge-success" title="@(upcomingEvent.MoveDate.HasValue ? upcomingEvent.MoveDate : "N/A")">To @(upcomingEvent.RigToId.HasValue ? Html.Raw("<a class='text-white' href='" + @Url.Action("EditRig", "RigManagement", new { @rigId = upcomingEvent.RigToId }) + "' target='_blank'>#" + upcomingEvent.RigToId + "</a>") : "N/A") (@(upcomingEvent.MoveDate.HasValue ? upcomingEvent.MoveDate.Value.ToShortDateString() : "N/A"))</span> *@
+                                        <br />
+                                        <button type="submit" title="@(upcomingEvent.MoveDate.HasValue ? upcomingEvent.MoveDate : "No date set")"
+                                                onclick="javascript:OpenWindow('@(Url.Action("ComponentMoveEditPopup", "RigManagement", new {
+                                                Id = upcomingEvent.Id
+                                            }))', 800, 600, true); return false;"
+                                                class="btn btn-warning text-nowrap">
+                                            @(upcomingEvent.RigToId.HasValue ? $"To {upcomingEvent.RigToFriendlyName} /" : "")
+                                            @upcomingEvent.LocationText
+                                           
+                                            @if(!upcomingEvent.RigToId.HasValue 
+                                            && String.IsNullOrWhiteSpace(upcomingEvent.LocationText) 
+                                            && !String.IsNullOrWhiteSpace(upcomingEvent.Reason))
+                                            {
+                                                @upcomingEvent.Reason.Substring(0, Math.Min(upcomingEvent.Reason.Length, 15))
+                                                @(upcomingEvent.Reason.Length > 15 ? "..." : "")
+                                            }
+                                        </button>
+                                    }
+
+                                }
+                            }
+                        </td>
+                        <th>
+                            @switch (rigComponent.ComponentTypeId)
+                            {
+                                case (int)ComponentType.AAD:
+                                    <span class="badge badge-info">@rigComponent.ModelName</span>
+                                    break;
+                                case (int)ComponentType.Container:
+                                    <span class="badge badge-primary">@rigComponent.ModelName</span>
+                                    break;
+                                case (int)ComponentType.MainCanopy:
+                                    <span class="badge badge-dark">@rigComponent.ModelName</span>
+                                    break;
+                                case (int)ComponentType.ReserveCanopy:
+                                    <span class="badge badge-secondary">@rigComponent.ModelName</span>
+                                    break;
+                            }
+                            <br />
+                            @rigComponent.SerialNumber
+                        </th>
+
+                        <td>
+                            @switch (rigComponent.ComponentTypeId)
+                            {
+                                case (int)ComponentType.AAD:
+                                    @rigComponent.ModelSizeType
+                                    break;
+                                case (int)ComponentType.Container:
+                                    @rigComponent.ModelSizeType
+                                    <br />
+                                    <span title="@rigComponent.HarnessSize">
+                                        @(rigComponent.HarnessMLW.HasValue ? $"{rigComponent.HarnessMLW}\"" : "")
+                                    </span>
+
+                                    break;
+                                case (int)ComponentType.MainCanopy:
+                                    @rigComponent.ModelSizeType
+                                    break;
+                                case (int)ComponentType.ReserveCanopy:
+                                    @rigComponent.ModelSizeType
+                                    break;
+                            }
+
+                        </td>
+
+                        <td data-order='@(rigComponent.DOM.HasValue ? rigComponent.DOM.Value.ToString("yyyy-MM-dd") : "")'>
+                            @(rigComponent.DOM.HasValue ? rigComponent.DOM.Value.ToString("MMM yyyy") : "N/A")
+                            <br />
+                            @(rigComponent.Colours)
+                        </td>
+
+
+
+                        <td>
+                            @if (rigComponent.RecievedDate.HasValue)
+                            {
+                                <div class='badge badge-success'>Recieved</div>
+                            }
+                            else
+                            {
+                                <div class='badge @(rigComponent.ExpectedDate.HasValue && rigComponent.ExpectedDate < DateTime.Now ? "badge-danger" : "badge-warning")'>
+                                    Expected
+                                    @(rigComponent.ExpectedDate.HasValue ? rigComponent.ExpectedDate.Value.ToShortDateString() : "?")
+                                </div>
+                            }
+
+                            @if (rigComponent.SoldDate.HasValue)
+                            {
+                                <div class='badge badge-dark'>Sold @rigComponent.SoldDate.Value.ToString("dd/MM/yyyy")</div>
+                            }
+
+                            <br />
+                            @(!rigComponent.Serviceable ? Html.Raw("<div class='badge badge-danger'>Unserviceable</div>") : "")
+
+                            @if (rigComponent.NextMaintenanceDate.HasValue && rigComponent.NextMaintenanceDate.Value < DateTime.Now.AddDays(365))
+                            {
+                                <div title="@rigComponent.NextMaintenanceNotes" class='badge @(rigComponent.NextMaintenanceDate.Value < DateTime.Now.AddDays(183) ? "badge-danger" : "badge-warning")'>
+                                    Service
+                                    @(rigComponent.NextMaintenanceDate.Value.ToShortDateString())
+                                </div>
+                            }
+                            else
+                            {
+
+                            }
+
+                        </td>
+
+                        @* <td data-order='@(rigComponent.LastMoveDate.HasValue ? rigComponent.LastMoveDate.Value.ToString("yyyy-MM-dd") : "")'>
+                @(rigComponent.LastMoveDate.HasValue ? rigComponent.LastMoveDate.Value.ToString("dd/MM/yyyy") : "-")
+                <br />
+                @rigComponent.MoveCount
+                </td> *@
+
+                        @* <td>@rigComponent.StockValue.ToString("000")</td> *@
+                        <td>£@rigComponent.ListPrice.ToString("0")</td>
+
+                        <td>
+                            <a class="btn btn-default" href="@Url.Action("EditRigComponent", "RigManagement", new { @rigComponentId = rigComponent.ComponentId })">
+                                <i class="fas fa-pencil-alt"></i>
+                                Edit
+                            </a>
+
+                            @if (rigComponent.ComponentMoveId.HasValue)
+                            {
+                                //Edit Move
+                                <button type="submit" onclick="javascript:OpenWindow('@(Url.Action("ComponentMoveEditPopup", "RigManagement", new {
+                                                Id = rigComponent.ComponentMoveId,
+                                                btnId = "btnRefreshMoveRecords",
+                                                formId = "rigForm"
+                                            }))', 800, 600, true); return false;"
+                                        class="btn btn-warning text-nowrap">
+                                    Edit / Complete Move
+                                </button>
+                            }
+                            else
+                            {
+                                if (rigComponent.CurrentRigId == Model.RigId)
+                                {
+                                    //Create Move Out (current components)
+                                    <button type="submit" onclick="javascript:OpenWindow('@(Url.Action("ComponentMoveCreatePopup", "RigManagement", new 
+                            {
+                                RigComponentId = rigComponent.ComponentId,
+                                                btnId = "btnRefreshMoveRecords",
+                                                formId = "rigForm"
+                            }))', 800, 600, true); return false;" class="btn btn-warning">
+                                        Move Out
+                                    </button>
+
+                                }
+                                else
+                                {
+                                    //Create Move In (available components)
+                                    <button type="submit" onclick="javascript:OpenWindow('@(Url.Action("ComponentMoveCreatePopup", "RigManagement", new 
+                            {
+                                RigComponentId = rigComponent.ComponentId,
+                                RigToId = Model.RigId,
+                                RigToName = Model.RigName,
+                                                btnId = "btnRefreshMoveRecords",
+                                                formId = "rigForm"
+                                                
+                            }))', 800, 600, true); return false;" class="btn btn-warning">
+                                        Move In
+                                    </button>
+                                }
+                            }
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>

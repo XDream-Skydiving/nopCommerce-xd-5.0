@@ -1,0 +1,167 @@
+﻿@using Nop.Plugin.Misc.RigManagement.Enums
+@using Nop.Plugin.Misc.RigManagement.Entities
+
+@model Nop.Plugin.Misc.RigManagement.Models.ViewRigModel
+
+@{
+    var customer = await workContext.GetCurrentCustomerAsync();
+
+    const string hideInfoBlockAttributeName = "RigPage.RigHideInfoBlock";
+    var hideInfoBlock = await genericAttributeService.GetAttributeAsync<bool>(customer, hideInfoBlockAttributeName, defaultValue: true);
+
+    const string hiderentalTransactionsBlockAttributeName = "RigPage.RigHideRentalTransactionsBlock";
+    var hideRentalTransactionsBlock = await genericAttributeService.GetAttributeAsync<bool>(customer, hiderentalTransactionsBlockAttributeName, defaultValue: true);
+
+    const string hideCurrentComponentsBlockAttributeName = "RigPage.RigHideCurrentComponentsBlock";
+    var hideCurrentComponentsBlock = await genericAttributeService.GetAttributeAsync<bool>(customer, hideCurrentComponentsBlockAttributeName, defaultValue: true);
+
+    const string hidePlannedComponentsBlockAttributeName = "RigPage.RigHidePlannedComponentsBlock";
+    var hidePlannedComponentsBlock = await genericAttributeService.GetAttributeAsync<bool>(customer, hidePlannedComponentsBlockAttributeName, defaultValue: true);
+
+    const string hideAvailableComponentsBlockAttributeName = "RigPage.RigHideAvailableComponentsBlock";
+    var hideAvailableComponentsBlock = await genericAttributeService.GetAttributeAsync<bool>(customer, hideAvailableComponentsBlockAttributeName, defaultValue: true);
+
+    const string hideComponentHistoryBlockAttributeName = "RigPage.RigHideComponentHistoryBlock";
+    var hideComponentHistoryBlock = await genericAttributeService.GetAttributeAsync<bool>(customer, hideComponentHistoryBlockAttributeName, defaultValue: true);
+
+    const string hideRentalCustomersBlockAttributeName = "RigPage.RigHideRentalCustomersBlock";
+    var hideRentalCustomersBlock = await genericAttributeService.GetAttributeAsync<bool>(customer, hideRentalCustomersBlockAttributeName, defaultValue: true);
+
+    const string hideSaleDescriptionBlockAttributeName = "RigPage.RigHideSaleDescriptionBlock";
+    var hideSaleDescriptionBlock = await genericAttributeService.GetAttributeAsync<bool>(customer, hideSaleDescriptionBlockAttributeName, defaultValue: true);
+
+}
+
+<link rel="stylesheet" href="~/lib_npm/ionicons/css/ionicons.min.css" />
+
+<section class="content" id="rigSection">
+    <div class="container-fluid">
+        <div class="form-horizontal">
+
+            <button type="submit" id="btnRefreshMoveRecords" style="display: none"></button>
+            <script>
+                $(document).ready(function () {
+                    $('#btnRefreshMoveRecords').click(function () {
+                        console.log("btnRefreshMoveRecords");
+                        location.reload(); //reload instead of submitting form?
+                    });
+                });
+            </script>
+
+            <nop-cards id="discount-cards">
+
+                <nop-card asp-name="rig-info" asp-icon="fas fa-info" asp-title="Rig Info"
+                          asp-hide-block-attribute-name="@hideInfoBlockAttributeName" asp-hide="@hideInfoBlock">
+                    @await Html.PartialAsync("~/Plugins/Misc.RigManagement/Views/Rigs/_CreateOrUpdate.Info.cshtml", Model)
+                </nop-card>
+
+                @if (Model != null && Model.RigId > 0)
+                {
+
+                    <nop-card asp-name="rig-rentalcustomers" asp-icon="fas fa-filter" asp-title="Rental Customers"
+                              asp-hide-block-attribute-name="@hideRentalCustomersBlockAttributeName" asp-hide="@hideRentalCustomersBlock">
+                        @await Html.PartialAsync("~/Plugins/Misc.RigManagement/Views/Rigs/_CreateOrUpdate.RentalCustomers.cshtml",
+                                 Model)
+                    </nop-card>
+
+                    <nop-card asp-name="rig-currentcomponents" asp-icon="fas fa-location-arrow" asp-title="Rig Components"
+                              asp-hide-block-attribute-name="@hideCurrentComponentsBlockAttributeName" asp-hide="@hideCurrentComponentsBlock">
+                        @await Html.PartialAsync("~/Plugins/Misc.RigManagement/Views/Rigs/_CreateOrUpdate.ComponentsTable.cshtml",
+                        new ViewRigComponentsTable
+                        {
+                        RigComponents = Model.RigComponents,
+                        TableId = "currentRigComponentsTable",
+                        ShowComponentTypeFilter = false,
+                        RigId = Model.RigId,
+                        RigName = Model.RigName
+                        }
+                        )
+                    </nop-card>                   
+
+                    <nop-card asp-name="rig-plannedcomponents" asp-icon="fas fa-asterisk" asp-title="Planned Components"
+                              asp-hide-block-attribute-name="@hidePlannedComponentsBlockAttributeName" asp-hide="@hidePlannedComponentsBlock">
+                        @await Html.PartialAsync("~/Plugins/Misc.RigManagement/Views/Rigs/_CreateOrUpdate.ComponentsTable.cshtml",
+
+                                 new ViewRigComponentsTable
+                    {
+                        RigComponents = Model.UpcomingRigComponents,
+                        TableId = "upcomingRigComponentsTable",
+                        ShowComponentTypeFilter = false,
+                        RigId = Model.RigId,
+                        RigName = Model.RigName
+                    })
+                    </nop-card>
+
+                    <nop-card asp-name="rig-availablecomponents" asp-icon="fas fa-filter" asp-title="Available Components"
+                              asp-hide-block-attribute-name="@hideAvailableComponentsBlockAttributeName" asp-hide="@hideAvailableComponentsBlock">
+                        @await Html.PartialAsync("~/Plugins/Misc.RigManagement/Views/Rigs/_CreateOrUpdate.ComponentsTable.cshtml",
+
+                                 new ViewRigComponentsTable
+                    {
+                        RigComponents = Model.AvailableRigComponents,
+                        TableId = "availableRigComponentsTable",
+                        ShowComponentTypeFilter = true,
+                        SelectedAvailableRigComponentType = Model.SelectedAvailableRigComponentType,
+                        RigId = Model.RigId,
+                        RigName = Model.RigName
+                    })
+                    </nop-card>
+
+
+                    <nop-card asp-name="rig-availablecomponents" asp-icon="fas fa-filter" asp-title="Component History"
+                              asp-hide-block-attribute-name="@hideComponentHistoryBlockAttributeName" asp-hide="@hideComponentHistoryBlock">
+                        @await Html.PartialAsync("~/Plugins/Misc.RigManagement/Views/Rigs/_CreateOrUpdate.ComponentHistoryTable.cshtml",
+                                 Model.ComponentHistory)
+                    </nop-card>
+
+                    <nop-card asp-name="rig-rentaltransactions" asp-icon="fas fa-plane" asp-title="Rental Transactions"
+                              asp-hide-block-attribute-name="@hiderentalTransactionsBlockAttributeName" asp-hide="@hideRentalTransactionsBlock">
+                        <div class="card-body">
+                            @await Html.PartialAsync("~/Plugins/Misc.RigManagement/Views/Rigs/_CreateOrUpdate.RentalTransactionSummary.cshtml", Model)
+
+                            @await Html.PartialAsync("~/Plugins/Misc.RigManagement/Views/Rigs/_CreateOrUpdate.RentalTransactions.cshtml", Model.RentalTransactions)
+                        </div>
+                    </nop-card>
+
+                    <nop-card asp-name="rig-saledescription" asp-icon="fas fa-info" asp-title="Sale Description"
+                              asp-hide-block-attribute-name="@hideSaleDescriptionBlockAttributeName" asp-hide="@hideSaleDescriptionBlock">
+                        @await Html.PartialAsync("~/Plugins/Misc.RigManagement/Views/Rigs/_CreateOrUpdate.SaleDescription.cshtml", Model)
+                    </nop-card>
+
+                }
+
+            </nop-cards>
+
+        </div>
+    </div>
+</section>
+
+
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
+<script>
+    (function () {
+        new DataTable("#currentRigComponentsTable", {
+            searching: false,
+            paging: false
+        });
+        new DataTable("#upcomingRigComponentsTable", {
+            searching: false,
+            paging: false
+        });
+        new DataTable("#availableRigComponentsTable", {
+            pageLength: 50,
+            lengthMenu: [50, 100]
+        });
+        new DataTable("#rigComponentsHistoryTable", {
+            pageLength: 50,
+            lengthMenu: [50, 100],
+            order: [[0, 'desc']]
+        });
+    })();
+
+    $("#availableRigComponentsTableType").change(function () {
+        var value = $(this).find(":selected").val();
+        window.location.href = "/Admin/RigManagement/Rig/Edit/" + @Model.RigId + "/" + value;
+    });
+</script>

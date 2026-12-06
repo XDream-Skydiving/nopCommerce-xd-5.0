@@ -1,0 +1,97 @@
+﻿@model RentalWaitingListModel
+
+@{
+    Layout = "_AdminLayout";
+    //page title
+    ViewBag.PageTitle = "Rental Waiting List";
+    //active menu item (system name)
+    NopHtml.SetActiveMenuItemSystemName("RentalWaitingListReport");
+}
+
+<form asp-controller="Report" asp-action="RentalWaitingList" method="post">
+    <div class="content-header clearfix">
+        <h1 class="float-left">
+            Rental Waiting List
+        </h1>
+        <div class="float-right">
+            &nbsp;
+        </div>
+    </div>
+
+    <section class="content">
+        <div class="container-fluid">
+            <div class="form-horizontal">
+                <div class="cards-group">
+
+                    <div class="card card-default">
+                        <div class="card-body">
+                            <table id="waitingListTable" class="table table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Customer Name</th>
+                                        @* <th>Active Waiting List</th> *@
+                                        <th>Added Date</th>
+                                        <th>Attributes</th>
+                                        <th>Freshdesk</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.Data)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <a href="@Url.Action("EditCustomer", "RigManagement", new { @customerId = item.CustomerId })">
+                                                    @item.CustomerName
+                                                </a>
+                                            </td>
+                                            @* <td>@item.ActiveWaiting</td> *@
+                                            <td>@item.WaitingListAddedDate?.ToString("dd/MM/yy")</td>
+                                            <td>
+                                                @if (item.Attributes != null && item.Attributes.Any())
+                                                {
+                                                    <ul>
+                                                        @foreach (var att in item.Attributes)
+                                                        {
+                                                            <li>
+                                                                @att.Name:
+                                                                @att.Value
+                                                            </li>
+                                                        }
+                                                    </ul>
+                                                }
+                                                else
+                                                {
+                                                    <span>No attributes available</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (!string.IsNullOrEmpty(item.FreshdeskTicketLink))
+                                                {
+                                                    <a target="_blank" href="@item.FreshdeskTicketLink">
+                                                        Freshdesk Ticket
+                                                    </a>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</form>
+
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
+<script>
+    (function() {
+        new DataTable("#waitingListTable", {
+            pageLength: 50,
+            lengthMenu: [50, 100, 500, 1000],
+            order: [[2, 'desc'], [0, 'asc']]
+        });
+    })();
+</script>

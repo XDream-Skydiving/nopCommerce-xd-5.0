@@ -1,0 +1,248 @@
+﻿@using Nop.Plugin.Misc.RigManagement.Enums
+@using Nop.Plugin.Misc.RigManagement.Models.Popups
+@model Nop.Plugin.Misc.RigManagement.Models.ViewRigComponentModel
+
+@{
+    string formatCountData(Nop.Plugin.Misc.RigManagement.Entities.RigComponentRigMoveItem moveRecord)
+    {
+        var previousMove = moveRecord.PreviousRigComponentRigMove;
+
+        var rigInfo = "";
+        //if (previousMove != null)
+        //{
+        //    rigInfo = string.Format("{0}{1}{2}",
+        //    (previousMove.RigToId.HasValue ? previousMove.RigToId.Value : "No Rig"), //TODO: Name of rig
+        //    " / ",
+        //    previousMove.LocationText);
+        //}
+
+        var previousCount = moveRecord.PreviousRigComponentRigMoveId.HasValue ? moveRecord.PreviousRigComponentRigMove.RigToAADJumpCount.ToString() : "No previous";
+        var newCount = moveRecord.RigFromAADJumpCount.HasValue ? $"{moveRecord.RigFromAADJumpCount}" : "No new";
+
+
+        return $"Rig: {rigInfo}\nPrevious: {previousCount}\nNew: {newCount}";
+    }
+}
+
+<div class="card-body">
+
+    <button type="submit" onclick="javascript:OpenWindow('@(Url.Action("ComponentMoveCreatePopup", "RigManagement", new
+    {
+        RigComponentId = Model.Id,
+        btnId = "btnRefreshMoveRecords",
+        formId = "component-form"
+    }))', 800, 600, true); return false;" class="btn btn-primary">
+        Move / Inspect
+    </button>
+    <button type="submit" id="btnRefreshMoveRecords" style="display: none"></button>
+    <script>
+        $(document).ready(function () {
+            $('#btnRefreshMoveRecords').click(function () {
+                console.log("btnRefreshMoveRecords");
+                updateTable('#rigComponentMoveRecordsTable');
+                //TODO: @@Joe this is the table reload - but at the moment it's reloading the whole page
+                //return false to don't reload a page
+                return false;
+            });
+        });
+    </script>
+
+    <table class="table" id="rigComponentMoveRecordsTable">
+        <thead>
+            <tr>
+                <th scope="col">Date</th>
+                <th scope="col">Reason</th>
+                <th scope="col">Inspection</th>                
+                <th scope="col">Jump Increment</th>
+                <th scope="col">Total Jumps</th>
+                <th scope="col">To</th>
+                <th scope="col">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.RigComponentMoveRecords != null && Model.RigComponentMoveRecords.Any())
+            {
+                foreach (var moveRecord in Model.RigComponentMoveRecords)
+                {
+                    <tr class="@(moveRecord.IsCurrent ? "currentMoveRecord" : "")
+                                @(moveRecord.IsCancelled ? "cancelledMoveRecord" : "")
+                                @(!moveRecord.IsComplete ? "plannedMoveRecord" : "") ">
+                        <th>
+
+                            <span title="@moveRecord.MoveDate?.ToString("HH:mm")">
+                                @moveRecord.MoveDate?.ToString("dd/MM/yy")
+                            </span>
+
+
+                            <br />
+                            @if ((moveRecord.IsComplete && !moveRecord.MoveDate.HasValue) ||
+                           (moveRecord.IsCancelled && moveRecord.IsCurrent) ||
+                           (!moveRecord.IsComplete && moveRecord.IsCurrent)
+                           )
+                            {
+                                <div class='badge badge-danger'>ERROR</div>
+                                Html.Raw("&nbsp;");
+                            }
+
+                            @if (!moveRecord.IsComplete)
+                            {
+                                <div class='badge badge-warning'>Planned</div>
+                                Html.Raw("&nbsp;");
+                            }
+
+                            @if (moveRecord.IsCancelled)
+                            {
+                                <br />
+                                <div class='badge badge-danger'>Cancelled</div>
+                                Html.Raw("&nbsp;");
+                            }
+
+                        </th>
+
+                        <td>
+                            @moveRecord.StaffMemberName <br />
+                            @(string.IsNullOrEmpty(moveRecord.Reason) ? "-" : moveRecord.Reason)
+
+                        </td>
+
+                        <td style="width: 30%;">
+                            @if (moveRecord.IsComplete) {
+
+                                @* @(moveRecord.IsServiceable ? Html.Raw("<div class='badge badge-success'>Serviceable</div>") : Html.Raw("<div class='badge badge-warning'>Unserviceable</div>")) *@
+
+                                @if (moveRecord.IsReline)
+                                {
+                                    <i class="fa fa-hashtag" style="color: green;" aria-hidden="true" title="relined"></i>
+                                }
+
+                                @if (moveRecord.IsServiceable){
+                                    <i class="fa fa-wrench" style="color: green;" aria-hidden="true"></i>
+                                }
+                                else{
+                                    <i class="fa fa-wrench" style="color: red;" aria-hidden="true"></i>
+                                }
+                                 
+                                @(string.IsNullOrEmpty(moveRecord.InspectionNotes) ? "" : moveRecord.InspectionNotes)
+                                
+                                @if (moveRecord.LineTrim.HasValue)
+                                {
+                                    <br />
+                                    <span>@($"Line Trim: {moveRecord.LineTrim.Value}")</span>
+                                }
+                            }
+                        </td>
+
+
+                        
+
+                        <td title="@formatCountData(moveRecord)">
+                            @if (moveRecord.JumpsSinceLastMove == 0)
+                            {
+                                @Html.Raw("None")
+                            }
+                            else if (moveRecord.JumpsSinceLastMove != null)
+                            {
+                                @($"+{moveRecord.JumpsSinceLastMove}")
+                            }
+
+
+                        </td>
+                        <td>
+                            @if (moveRecord.IsComplete)
+                            {
+                                @moveRecord.JumpTotal
+
+                                if (moveRecord.JumpTotal > moveRecord.JumpsSinceReline &&
+                                moveRecord.JumpsSinceReline > 0)
+                                {
+                                    <br />
+                                    <span>@moveRecord.JumpsSinceReline on lines</span>
+                                }
+                            }
+
+                        </td>
+                        <td>
+                            @if (moveRecord.PreviousRigComponentRigMove == null)
+                            {
+                                <i class="fa fa-plus" aria-hidden="true"></i>
+                            } 
+                            else if(moveRecord.PreviousRigComponentRigMove.RigToId == moveRecord.RigToId)
+                            {
+                                <i class="fa fa-eye" aria-hidden="true"></i>
+                            } 
+                            else
+                            {
+                                <i class="fa fa-arrow-right" aria-hidden="true"></i>
+                            }
+
+                            @if (moveRecord.RigToId.HasValue)
+                            {
+                                @Html.Raw("<a href='" + Url.Action("EditRig", "RigManagement", new { @rigId = moveRecord.RigToId.Value }) + "' target='_blank' title='"+(moveRecord.LocationText)+"'>" + moveRecord.RigToFriendlyName + "</a>")
+                            }
+                            else
+                            {
+                                @(moveRecord.LocationText)
+                            }
+
+                            @(moveRecord.RigToAADJumpCount.HasValue ? $"({moveRecord.RigToAADJumpCount})" : "(-)")
+
+                            <br />
+                            <span title="@moveRecord.Accessories">
+                                @moveRecord.Accessories.Substring(0, Math.Min(moveRecord.Accessories.Length, 15))
+                                @if (moveRecord.Accessories.Length > 15)
+                                {
+                                    @Html.Raw("...")
+                                }
+                            </span>
+
+                        </td>
+                        <td>
+
+                            @if (!moveRecord.IsCancelled && (moveRecord.IsCurrent || !moveRecord.IsComplete))
+                            {
+                                <button type="submit" onclick="javascript:OpenWindow('@(Url.Action("ComponentMoveEditPopup", "RigManagement", new {
+                            Id = moveRecord.Id,
+                            btnId = "btnRefreshMoveRecords",
+                            formId = "component-form"
+                                             }))', 800, 600, true); return false;"
+                                        class="btn btn-warning text-nowrap">
+                                    Edit
+                                </button>
+                            }
+
+                            @* Delete planned records only *@
+                            @* @if (!moveRecord.IsCancelled && !moveRecord.IsComplete)
+                            {
+                                <button type="submit" onclick="javascript:OpenWindow('@(Url.Action("CancelRigComponentMovePopout", "RigManagement", new 
+                                {
+                                    RigComponentName = $"{Model.SerialNumber} - {Model.ModelName} - {Model.ModelSizeType}",
+                                    RigComponentMoveRecordId = moveRecord.Id,
+                                    RigName = moveRecord.RigToFriendlyName,
+                                    Id = moveRecord.Id,
+                            btnId = "btnRefreshMoveRecords",
+                            formId = "component-form"
+                                }))', 800, 600, true); return false;" class="btn btn-danger text-nowrap">
+                                    Cancel Move
+                                </button>
+                            } *@
+
+                        </td>
+
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+
+</div>
+
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
+<script>
+    (function () {
+        new DataTable("#rigComponentMoveRecordsTable", {
+            "ordering": false
+        });
+
+    })();
+</script>

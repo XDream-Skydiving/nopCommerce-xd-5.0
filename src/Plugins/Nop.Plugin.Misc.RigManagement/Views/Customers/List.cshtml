@@ -1,0 +1,124 @@
+﻿@using Nop.Plugin.Misc.RigManagement.Enums
+@using Nop.Plugin.Misc.RigManagement.Models
+
+@model Nop.Core.IPagedList<ViewCustomerOverviewModel>
+@{
+    ViewBag.PageTitle = $"Rental Customers";
+    Layout = "_AdminLayout";
+    NopHtml.SetActiveMenuItemSystemName("ListRentalCustomers");
+}
+
+<link rel="stylesheet" href="~/lib_npm/ionicons/css/ionicons.min.css" />
+
+<form asp-controller="RigManagement" asp-action="ListRigCustomers" method="post">
+    <div class="content-header">
+        <div class="d-flex flex-row justify-content-between">
+
+            <h1>
+                Customers
+            </h1>
+
+        </div>
+    </div>
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-12">
+
+                    <div class="card card-primary card-outline">
+                        <div class="card-header with-border clearfix">
+                            <div class="card-title"><i class="fas fa-users"></i> Customers</div>
+                            <div class="card-tools float-right">
+                                <button type="button" class="btn btn-tool" data-card-widget="collapse"> <i class="fas fa-minus"></i> </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <table class="table" id="customersTable">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Name</th>
+                                        <th scope="col">Current Long Term Rental</th>
+                                        <th scope="col">Rental Items</th>
+                                        <th scope="col">Rental Ticket Balance</th>
+                                        <th scope="col">Packing Balance</th>
+                                        <th scope="col" data-dt-order="disable">Edit</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var customer in Model)
+                                    {
+                                        <tr>
+                                            <th>
+                                                <span>@customer.Name</span>
+                                            </th>
+
+                                            <td data-order="@customer.HasCurrentLongTermRental"> 
+
+                                                @if (customer.HasCurrentLongTermRental)
+                                                {
+                                                    <i class="fas fa-check true-icon" nop-value="true"></i>
+                                                }
+                                                else
+                                                {
+                                                    <i class="fas fa-times false-icon" nop-value="false"></i>
+                                                }
+
+                                            </td>
+
+                                            <td>
+                                                @foreach (var item in customer.CurrentRentalItems)
+                                                {
+                                                    if (item.RigId.HasValue)
+                                                    {
+                                                        <a href="@Url.Action("EditRig", "RigManagement", new { rigId = item.RigId })" class="badge badge-@(item.StartDate == null ? "warning" : "secondary")">
+                                                            @item.RigName
+                                                        </a>
+                                                    }
+                                                    else if (item.ComponentId.HasValue)
+                                                    {
+                                                        <a href="@Url.Action("EditRigComponent", "RigManagement", new { rigComponentId = item.ComponentId })" class="badge badge-@(item.StartDate == null ? "warning" : "secondary")">
+                                                            @item.ComponentName
+                                                        </a>
+                                                    }
+                                                }
+                                            </td>
+
+                                            <td>
+                                                @(customer.TicketBalance > 0 ? customer.TicketBalance : "")
+                                            </td>
+
+                                            <td>
+                                                @(customer.PackJobBalance > 0 ? $"£{customer.PackJobBalance}" : "")
+                                            </td>
+
+                                            <td>
+                                                <a class="btn btn-default" href="@Url.Action("EditCustomer", "RigManagement", new { @customerId = customer.CustomerId })">
+                                                    <i class="fas fa-pencil-alt"></i>
+                                                    View
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </section>
+</form>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
+<script>
+    (function() {
+        new DataTable("#customersTable", {
+            pageLength: 50,
+            lengthMenu: [50, 100, 500, 1000],
+            order: [[4, 'desc'],[1, 'desc'], [3, 'desc']]
+        });
+    })();
+
+</script>

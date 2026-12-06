@@ -1,0 +1,20 @@
+﻿@using Nop.Plugin.Misc.RigManagement.Enums
+@model Nop.Plugin.Misc.RigManagement.Models.ViewRigModel
+
+<div class="card-body">
+    
+    <div class="form-group row">
+        <div class="col-md-3 d-flex">
+            <div class="label-wrapper">
+                <nop-label asp-for="SaleDescription" />
+                <div class="ico-help" title="RigName">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            @Html.Raw(Model.SaleDescription)
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,112 @@
+﻿@using Nop.Plugin.Misc.RigManagement.Enums
+@using Nop.Plugin.Misc.RigManagement.Models.Popups
+@model Nop.Plugin.Misc.RigManagement.Models.ViewRigModel
+
+
+<div class="card-body">
+
+    <div class="row">
+        <div class="col-md-2 mt-2 mb-2">
+            <select class="form-control" id="availableRigComponentsType">
+                @foreach (int i in Enum.GetValues(typeof(ComponentType)))
+                {
+                    if (i != Model.SelectedAvailableRigComponentType)
+                    {
+                        <option value="@i">@(((ComponentType)i).ToString())</option>
+                    }
+                    if (i == Model.SelectedAvailableRigComponentType)
+                    {
+                        <option value="@i" selected>@(((ComponentType)i).ToString())</option>
+                    }
+                }
+            </select>
+        </div>
+    </div>
+
+
+    <table class="table" id="availableRigComponents">
+        <thead>
+            <tr>
+                <th scope="col">S/N</th>
+                <th scope="col">Name</th>
+                <th scope="col">Model Size Type</th>
+                <th scope="col">DOM</th>
+                <th scope="col">Compatible</th>
+                <th scope="col">Current Rig</th>
+                <th scope="col">Upcoming Moves</th>
+                <th scope="col">Location</th>
+                <th scope="col">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            @if (Model.AvailableRigComponents != null && Model.AvailableRigComponents.Any())
+            {
+                foreach (var availableRigComponent in Model.AvailableRigComponents)
+                {
+                    <tr>
+                        <th>@availableRigComponent.SerialNumber</th>
+                        <td>@availableRigComponent.ModelName</td>
+                        <td>@availableRigComponent.ModelSizeType</td>
+                        <td>@(availableRigComponent.DOM.HasValue ? availableRigComponent.DOM.Value.ToShortDateString() : "Not Set")</td>
+                        <td>
+                            @if (availableRigComponent.IsCompatible != null && availableRigComponent.ComponentTypeId == (int)ComponentType.MainCanopy)
+                            {
+                                <span class="badge badge-@(availableRigComponent.IsCompatible.Value ? "success" : "danger")">@(availableRigComponent.IsCompatible.Value ? "Yes" : "No")</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-info">Unknown</span>
+                            }
+                        </td>
+                        <td>@(availableRigComponent.CurrentRigId.HasValue ? Html.Raw("<a href='" + Url.Action("EditRig", "RigManagement", new { @rigId = availableRigComponent.CurrentRigId.Value }) + "' target='_blank'>" + availableRigComponent.RigLocation + "</a>") : "N/A")</td>
+                        <td>
+                            @if (availableRigComponent.UpcomingEvents != null && availableRigComponent.UpcomingEvents.Any())
+                            {
+                                foreach (var upcomingEvent in availableRigComponent.UpcomingEvents)
+                                {
+
+                                    if (upcomingEvent.RigToId == Model.RigId)//Move In Upcoming Event
+                                    {
+                                        <span class="badge badge-success" title="@(upcomingEvent.MoveDate.HasValue ? upcomingEvent.MoveDate : "N/A")">From @(upcomingEvent.PreviousRigComponentRigMove.RigToId.HasValue ? Html.Raw("<a class='text-white' href='" + @Url.Action("EditRig", "RigManagement", new { @rigId = upcomingEvent.PreviousRigComponentRigMove.RigToId.Value }) + "' target='_blank'>#" + upcomingEvent.PreviousRigComponentRigMove.RigToId.Value + "</a>") : "N/A") (@(upcomingEvent.MoveDate.HasValue ? upcomingEvent.MoveDate.Value.ToShortDateString() : "N/A"))</span>
+                                    }
+
+                                    if (upcomingEvent.RigToId != Model.RigId)//Move Out Upcoming Event
+                                    {
+                                        <span class="badge badge-success" title="@(upcomingEvent.MoveDate.HasValue ? upcomingEvent.MoveDate : "N/A")">To @(upcomingEvent.RigToId.HasValue ? Html.Raw("<a class='text-white' href='" + @Url.Action("EditRig", "RigManagement", new { @rigId = upcomingEvent.RigToId }) + "' target='_blank'>#" + upcomingEvent.RigToId + "</a>") : "N/A") (@(upcomingEvent.MoveDate.HasValue ? upcomingEvent.MoveDate.Value.ToShortDateString() : "N/A"))</span>
+                                    }
+
+                                }
+                            }
+                            else
+                            {
+                                <span class="badge badge-primary">None</span>
+                            }
+                        </td>
+                        <td>@availableRigComponent.Location</td>
+                        <td>
+                            <a type="button" class="btn btn-primary btn-sm" href="@Url.Action("EditRigComponent", "RigManagement", new { @rigComponentId = availableRigComponent.ComponentId })">Edit</a>
+                            
+                            <button type="submit" onclick="javascript:OpenWindow('@(Url.Action("ComponentMoveCreatePopup", "RigManagement", new MoveInspectViewModel
+                            {
+                                RigComponentName = $"{availableRigComponent.SerialNumber} - {availableRigComponent.ModelName} - {availableRigComponent.ModelSizeType}",
+                                RigComponentId = availableRigComponent.ComponentId,
+                                RigToId = Model.RigId,
+                                RigToName = Model.RigName,
+                                RigFromId = availableRigComponent.CurrentRigId,
+                                RigFromName = availableRigComponent.RigLocation,
+                                ShowAADJumpCounter = (availableRigComponent.ComponentTypeId == (int)ComponentType.MainCanopy || availableRigComponent.ComponentTypeId == (int)ComponentType.AAD)
+                            }))', 800, 600, true); return false;" class="btn btn-warning btn-sm">
+                                Move In
+                            </button>
+
+                        </td>
+                    </tr>
+                }
+
+            }
+
+        </tbody>
+    </table>
+
+</div>

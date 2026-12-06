@@ -1,0 +1,59 @@
+﻿@model Nop.Plugin.Misc.RigManagement.Models.ViewRigComponentModel
+
+
+<div class="card-body" style='border-left: 5px solid @(Model.NextMaintenanceDate.HasValue && Model.NextMaintenanceDate.Value < DateTime.Now ? "red" : Model.NextMaintenanceDate.HasValue && Model.NextMaintenanceDate.Value < DateTime.Now.AddMonths(6) ? "orange" : "green");'>
+
+    <div class="form-group row">
+        <div class="col-md">
+            <div class="label-wrapper">
+                <nop-label asp-for="NextMaintenanceDate" />
+                <div class="ico-help" title="NextMaintenanceDate">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <nop-editor id="NextMaintenanceDate" asp-for="NextMaintenanceDate" /><br />
+            <span asp-validation-for="NextMaintenanceDate"></span>
+            <span>Automatically set when adding a DOM to a component.</span>
+
+            <span class="badge badge-info" role="button" data-dateQuickPick="@DateTime.Now.AddMonths(1).ToString("MMM yyyy")">Next Month</span>
+            <span class="badge badge-info" role="button" data-dateQuickPick='@(new DateTime(DateTime.Now.Year, Math.Max(10, DateTime.Now.Month), 30).ToString("MMM yyyy"))'>End Of Season</span>
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <div class="col-md">
+            <div class="label-wrapper">
+                <nop-label asp-for="NextMaintenanceNotes" />
+                <div class="ico-help" title="NextMaintenanceNotes">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <nop-editor id="NextMaintenanceNotes" asp-for="NextMaintenanceNotes" />
+            <span asp-validation-for="NextMaintenanceNotes"></span>
+            <span class="badge badge-info" role="button" data-maintenanceQuickPick="AAD Service">AAD Service</span>
+            <span class="badge badge-info" role="button" data-maintenanceQuickPick="Reline">Reline</span>
+            <span class="badge badge-info" role="button" data-maintenanceQuickPick="BOC Pocket">BOC</span>
+            <span class="badge badge-info" role="button" data-maintenanceQuickPick="Retire">Retire</span>
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+    $(document).on('click', '[data-maintenancequickpick]', function () {
+        var self = $(this);
+        $("#NextMaintenanceNotes").val($(self).data("maintenancequickpick"));
+    });
+
+    $(document).on('click', '[data-datequickpick]', function () {
+        var self = $(this);
+        $("#NextMaintenanceDate").val($(self).data("datequickpick"));
+    });
+
+
+</script>

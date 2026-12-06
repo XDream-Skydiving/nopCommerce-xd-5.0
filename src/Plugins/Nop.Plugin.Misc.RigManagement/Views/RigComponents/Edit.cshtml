@@ -1,0 +1,101 @@
+﻿@model Nop.Plugin.Misc.RigManagement.Models.ViewRigComponentModel
+@{
+    ViewBag.PageTitle = $"{Model.ModelName} {Model.ModelSizeType} ({Model.SerialNumber}) - Editing";
+    Layout = "_AdminLayout";
+    NopHtml.SetActiveMenuItemSystemName("ListRigComponents");
+}
+<link rel="stylesheet" href="~/lib_npm/ionicons/css/ionicons.min.css" />
+
+<form asp-controller="RigManagement" asp-action="EditRigComponent" method="post" id="component-form">
+    <input asp-for="Id" type="hidden" />
+
+    <div class="content-header clearfix">
+        <h1 class="float-left">
+            View Rig Component - @Model.SerialNumber - @Model.ModelName
+            <small>
+                <i class="fas fa-arrow-circle-left"></i>
+                <a asp-action="ListRigComponents">Back to component list</a>
+            </small>
+        </h1>
+        <div class="float-right">
+
+            @* TODO: Show conditionally *@
+            <button type="submit" id="ReceiveComponent" name="ReceiveComponent" class="btn btn-secondary">
+                <i class="fas fa-truck"></i>
+                Receive Component
+            </button>
+
+            <button type="submit" id="SellComponent" name="SellComponent" class="btn btn-secondary">
+                <i class="fas fa-pound-sign"></i>
+                Sell Component
+            </button>
+
+            @* TODO: Save *@
+
+            <button type="submit" name="EditRigComponent" class="btn btn-primary">
+                <i class="far fa-save"></i>
+                @T("Admin.Common.SaveContinue")
+            </button>
+
+            <button type="submit" name="copyComponent" class="btn bg-olive" @* data-toggle="modal" data-target="#copycomponent-window" *@>
+                <i class="far fa-clone"></i>
+                Copy Component
+            </button>
+
+            <span id="component-delete" class="btn btn-danger">
+            <i class="far fa-trash-alt"></i>
+                @T("Admin.Common.Delete")
+            </span>
+
+            @await Component.InvokeAsync("AdminWidget", new { widgetZone = AdminWidgetZones.ProductDetailsButtons, additionalData = Model })
+        </div>
+        
+    </div>
+    @if (Model.Deleted)
+    {
+        <div class="mb-3 alert alert-danger">Component is deleted!</div>
+    }
+    @await Html.PartialAsync("~/Plugins/Misc.RigManagement/Views/RigComponents/_CreateOrUpdate.cshtml", Model)
+</form>
+
+<nop-delete-confirmation asp-model-id="@Model.Id" asp-action="DeleteRigComponent" asp-button-id="component-delete" />
+
+<script>
+
+        $("#ReceiveComponent").click(function (e) {
+            e.preventDefault();
+            $('#SerialNumber').css('border', '1px solid red');
+            $('#SerialNumber').prop('required', true);
+
+            $('#DOM').css('border', '1px solid red');
+            $('#DOM').prop('required', true);
+
+            $('#RecievedDate').css('border', '1px solid red');
+            $('#RecievedDate').prop('required', true);
+
+            //TODO: inspection record?
+
+            return false;
+        });
+
+
+        $("#SellComponent").click(function (e) {
+            e.preventDefault();
+            $('#SoldDate').css('border', '1px solid red');
+            $('#SoldDate').prop('required', true);
+
+            $('#SoldPrice').css('border', '1px solid red');
+            $('#SoldPrice').prop('required', true);
+
+            $('#SoldLink').css('border', '1px solid red');
+            $('#SoldLink').prop('required', true);
+
+            $('#SoldTo').css('border', '1px solid red');
+            $('#SoldTo').prop('required', true);
+
+            //TODO: inspection record?
+
+            return false;
+        });
+
+</script>

@@ -1,0 +1,677 @@
+﻿@using Nop.Plugin.Misc.RigManagement.Enums
+@model Nop.Plugin.Misc.RigManagement.Models.ViewRigComponentsModel
+@{
+    ViewBag.PageTitle = $"Rig Components";
+    Layout = "_AdminLayout";
+    NopHtml.SetActiveMenuItemSystemName("ListRigComponents");
+}
+
+@{
+    const string hideSearchBlockAttributeName = "RigComponents.HideSearchBlock";
+}
+
+<link rel="stylesheet" href="~/lib_npm/ionicons/css/ionicons.min.css" />
+
+<form asp-controller="RigManagement" asp-action="ListRigComponents" method="post">
+    <div class="content-header">
+        <div class="d-flex flex-row justify-content-between">
+
+            <h1>
+                Rig Components
+            </h1>
+            <div class="float-right">
+
+                <a asp-action="AddRigComponent" class="btn btn-primary">
+                    <i class="fas fa-plus-square"></i>
+                    New Rig Component
+                </a>
+            </div>
+
+        </div>
+    </div>
+    <section class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-12">
+
+                    <div class="card card-default card-search">
+                        <div class="card-body">
+                            <div class="row search-row" data-hideAttribute="@hideSearchBlockAttributeName">
+                                <div class="search-text">@T("Admin.Common.Search")</div>
+                                <div class="icon-search"><i class="fas fa-search" aria-hidden="true"></i></div>
+                                <div class="icon-collapse"><i class="far fa-angle-up" aria-hidden="true"></i></div>
+                            </div>
+
+
+                            <div class="search-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group row">
+                                            <div class="col-md-4">
+                                                <nop-label asp-for="OwnerType" />
+                                            </div>
+                                            <div class="col-md-8">
+                                                <select class="form-control" name="OwnerType" id="searchOwnerType" data-value="@Model.OwnerType">
+                                                    <option value="0">XDream</option>
+                                                    <option value="2">Customer</option>
+                                                    <option value="-1">All</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <div class="col-md-4">
+                                                <nop-label asp-for="ComponentType" />
+                                            </div>
+                                            <div class="col-md-8">
+                                                <select class="form-control" name="ComponentType" id="searchComponentType" data-value="@Model.ComponentType">
+                                                    <option value="">All</option>
+                                                    <option value="0">Container</option>
+                                                    <option value="1">Reserve Canopy</option>
+                                                    <option value="2">Main Canopy</option>
+                                                    <option value="3">AAD</option>
+                                                    <option value="4">Accessory</option>
+                                                    <option value="10">All Canopies</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <div class="col-md-4">
+                                                <nop-label asp-for="ModelName" />
+                                            </div>
+                                            <div class="col-md-8">
+                                                <nop-editor asp-for="ModelName" />
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <div class="col-md-4">
+                                                <nop-label asp-for="Size" />
+                                            </div>
+                                            <div class="col-md-8">
+                                                <nop-editor asp-for="Size" />
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <div class="col-md-4">
+                                                <nop-label asp-for="Serviceable" />
+                                            </div>
+                                            <div class="col-md-8">
+                                                <select class="form-control" id="searchServiceable" asp-for="Serviceable">
+                                                    <option value="">All</option>
+                                                    <option value="Serviceable">Serviceable</option>
+                                                    <option value="UnServiceable">Not Serviceable</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <div class="col-md-4">
+                                                <nop-label asp-for="NextMaintenance" />
+                                            </div>
+                                            <div class="col-md-8">
+                                                <select class="form-control" name="NextMaintenance" id="searchNextMaintenance" data-value="@Model.NextMaintenance">
+                                                    <option value="">All</option>
+                                                    <option value="0">Overdue</option>
+                                                    <option value="6">Next 6 months (inc overdue)</option>
+                                                    <option value="12">Next 12 months (inc overdue)</option>
+                                                    <option value="1200">Any Planned</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <div class="col-md-4">
+                                                <nop-label asp-for="Accessories" />
+                                            </div>
+                                            <div class="col-md-8">
+                                                <nop-editor asp-for="Accessories" />
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-md-6">
+                                        @* <div class="form-group row">
+                                            <div class="col-md-4">
+                                                <nop-label asp-for="WebSaleListed" />
+                                            </div>
+                                            <div class="col-md-8">
+                                                <select class="form-control" name="WebSaleListed" id="webSaleListedType" data-value="@Model.WebSaleListed">
+                                                    <option value="">All</option>
+                                                    <option value="No">No</option>
+                                                    <option value="Yes">Yes</option>
+                                                </select>
+                                            </div>
+                                        </div> *@
+
+                                        <div class="form-group row">
+                                            <div class="col-md-4">
+                                                <nop-label asp-for="Sold" />
+                                            </div>
+                                            <div class="col-md-8">
+                                                <select class="form-control" name="Sold" id="soldType" data-value="@Model.Sold">
+                                                    <option value="">All</option>
+                                                    <option value="No">No</option>
+                                                    <option value="Yes">Yes</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <div class="col-md-4">
+                                                <nop-label asp-for="CurrentRig" />
+                                            </div>
+                                            <div class="col-md-8">
+                                                <nop-editor asp-for="CurrentRig" />
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <div class="col-md-4">
+                                                <nop-label asp-for="WebRentListed" />
+                                            </div>
+                                            <div class="col-md-8">
+                                                <select class="form-control" name="WebRentListed" id="webRentistedType" data-value="@Model.WebRentListed">
+                                                    <option value="">All</option>
+                                                    <option value="No">No</option>
+                                                    <option value="Yes">Yes</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <div class="col-md-4">
+                                                <nop-label asp-for="SupplierOrderStatus" />
+                                            </div>
+                                            <div class="col-md-8">
+                                                <select class="form-control" name="SupplierOrderStatus" id="searchSupplierOrderStatus" data-value="@Model.SupplierOrderStatus">
+                                                    <option value="">All</option>
+                                                    <option value="0">Planned</option>
+                                                    <option value="1">In Production</option>
+                                                    <option value="2">Complete (Awaiting Payment)</option>
+                                                    <option value="3">Complete</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <div class="col-md-4">
+                                                <nop-label asp-for="Supplier" />
+                                            </div>
+                                            <div class="col-md-8">
+                                                <nop-editor asp-for="Supplier" />
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <div class="col-md-4">
+                                                <nop-label asp-for="Recieved" />
+                                            </div>
+                                            <div class="col-md-8">
+                                                <select class="form-control" name="Recieved" id="recievedType" data-value="@Model.Recieved">
+                                                    <option value="">All</option>
+                                                    <option value="No">No</option>
+                                                    <option value="Yes">Yes</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group row">
+                                            <div class="col-md-4">
+                                                <nop-label asp-for="Deleted" />
+                                            </div>
+                                            <div class="col-md-8">
+                                                <select class="form-control" name="Deleted" id="deletedType" data-value="@Model.Deleted">
+                                                    <option value="">All</option>
+                                                    <option value="No">No</option>
+                                                    <option value="Yes">Yes</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            <div class="col-md-4">
+                                                <nop-label asp-for="GoDirectlyToSN" />
+                                            </div>
+                                            <div class="col-md-8">
+                                                <div class="input-group input-group-short">
+                                                    <nop-editor asp-for="GoDirectlyToSN" />
+                                                    <span class="input-group-append">
+                                                        <button type="submit" class="btn btn-info btn-flat">
+                                                            @T("Admin.Common.Go")
+                                                        </button>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="text-center col-12">
+                                        <button type="submit" id="SearchRigComponents" name="SearchRigComponents" class="btn btn-primary btn-search">
+                                            <i class="fas fa-search"></i>
+                                            @T("Admin.Common.Search")
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="row py-3">
+                                    <div class="col">
+                                        <div class="text-center col-12">
+                                            <button id="PlannedPurchasesButton" name="PlannedPurchases" class="btn btn-secondary btn-sm">
+                                                <i class="fas fa-calendar"></i>
+                                                Planned Purchases
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="text-center col-12">
+                                            <button id="IncomingAADsButton" name="IncomingAADs" class="btn btn-secondary btn-sm">
+                                                <i class="fas fa-tablet"></i>
+                                                Incoming AADs
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="text-center col-12">
+                                            <button id="IncomingCanopiesButton" name="IncomingCanopies" class="btn btn-secondary btn-sm">
+                                                <i class="fas fa-parachute-box"></i>
+                                                Incoming Canopies
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="text-center col-12">
+                                            <button id="IncomingContainersButton" name="IncomingContainers" class="btn btn-secondary btn-sm">
+                                                <i class="fas fa-suitcase-rolling"></i>
+                                                Incoming Containers
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="text-center col-12">
+                                            <button id="AADServicesButton" name="AADServices" class="btn btn-secondary btn-sm">
+                                                <i class="fas fa-suitcase-tablet"></i>
+                                                AAD Services Due
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="text-center col-12">
+                                            <button id="AADServicesInProgressButton" name="AADServicesInProgress" class="btn btn-secondary btn-sm">
+                                                <i class="fas fa-suitcase-tablet"></i>
+                                                AAD Services In Progress
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="text-center col-12">
+                                            <button id="MainServicesButton" name="AADServices" class="btn btn-secondary btn-sm">
+                                                <i class="fas fa-parachute-box"></i>
+                                                Main Services
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="card card-primary card-outline">
+                        <div class="card-header with-border clearfix">
+                            <div class="card-title"><i class="fas fa-parachute-box"></i> Rig Components</div>
+                            <div class="card-tools float-right">
+                                <button type="button" class="btn btn-tool" data-card-widget="collapse"> <i class="fas fa-minus"></i> </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <table class="table" id="rigComponentsTable">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Location</th>
+                                        <th scope="col">Model &amp; S/N</th>
+                                        <th scope="col">Size</th>
+                                        <th scope="col">DOM &amp; Colours</th>
+                                        <th scope="col">Status</th>
+                                        @* <th scope="col">Inspections (Last, Total)</th> *@
+                                        @* <th scope="col">Stock Value</th> *@
+                                        <th scope="col">List Price</th>
+                                        <th scope="col" data-dt-order="disable">Edit</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @if (Model.RigComponents != null)
+                                    {
+                                        @foreach (var rigComponent in Model.RigComponents)
+                                        {
+                                            <tr>
+                                                <td data-order="@rigComponent.RigLocationSize">
+                                                    @if (rigComponent.CurrentRigId.HasValue)
+                                                    {
+                                                        <a style="@(string.IsNullOrEmpty(rigComponent.RigLocationCustomer) ? "" : "font-weight: bold;")"
+                                                           href="@Url.Action("EditRig", "RigManagement", new {rigId = rigComponent.CurrentRigId})"
+                                                           title="@rigComponent.RigLocationCustomer">
+                                                            @rigComponent.RigLocation
+                                                        </a>
+                                                        <br />
+                                                    }
+                                                    @rigComponent.Location
+
+                                                    @if (rigComponent.UpcomingEvents != null && rigComponent.UpcomingEvents.Any())
+                                                    {
+                                                        foreach (var upcomingEvent in rigComponent.UpcomingEvents)
+                                                        {
+
+                                                            <br />
+
+                                                            @if (upcomingEvent.RigToId.HasValue && upcomingEvent.RigToId > 0 && !String.IsNullOrWhiteSpace(upcomingEvent.RigToFriendlyName))
+                                                            {
+                                                                <a class="badge badge-info" href="@Url.Action("EditRig", "RigManagement", new {rigId = upcomingEvent.RigToId.Value})">@upcomingEvent.RigToFriendlyName</a>
+                                                            }
+                                                            else
+                                                            {
+                                                                <span class="badge badge-info" title="@upcomingEvent.Reason">
+                                                                    @(upcomingEvent.LocationText ?? @upcomingEvent.Reason?.Substring(0, Math.Min(upcomingEvent.Reason.Length, 15)) + "...")
+                                                                </span>
+                                                            }
+
+
+                                                        }
+                                                    }
+                                                </td>
+                                                <th>
+                                                    @switch (rigComponent.ComponentTypeId)
+                                                    {
+                                                        case (int)ComponentType.AAD:
+                                                            <span class="badge badge-info">@rigComponent.ModelName</span>
+                                                            break;
+                                                        case (int)ComponentType.Container:
+                                                            <span class="badge badge-primary">@rigComponent.ModelName</span>
+                                                            break;
+                                                        case (int)ComponentType.MainCanopy:
+                                                            <span class="badge badge-dark">@rigComponent.ModelName</span>
+                                                            break;
+                                                        case (int)ComponentType.ReserveCanopy:
+                                                            <span class="badge badge-secondary">@rigComponent.ModelName</span>
+                                                            break;
+                                                    }
+                                                    <br />
+                                                    @rigComponent.SerialNumber
+                                                </th>
+
+                                                <td data-order="@(rigComponent.MainCanopyPackVolumeId.HasValue ? rigComponent.MainCanopyPackVolumeId.Value.ToString() : rigComponent.ModelSizeType.ToString())">
+                                                    @switch (rigComponent.ComponentTypeId)
+                                                    {
+                                                        case (int)ComponentType.AAD:
+                                                            @rigComponent.ModelSizeType
+                                                            break;
+                                                        case (int)ComponentType.Container:
+                                                            @rigComponent.ModelSizeType
+                                                            <br />
+                                                            <span title="@rigComponent.HarnessSize">
+                                                                @(rigComponent.HarnessMLW.HasValue ? $"{rigComponent.HarnessMLW}\"" : "")
+                                                            </span>
+
+                                                            break;
+                                                        case (int)ComponentType.MainCanopy:
+                                                            @rigComponent.ModelSizeType
+                                                            break;
+                                                        case (int)ComponentType.ReserveCanopy:
+                                                            @rigComponent.ModelSizeType
+                                                            break;
+                                                    }
+
+                                                </td>
+
+                                                <td data-order='@(rigComponent.DOM.HasValue ? rigComponent.DOM.Value.ToString("yyyy-MM-dd") : "")'>
+                                                    @(rigComponent.DOM.HasValue ? rigComponent.DOM.Value.ToString("MMM yyyy") : "N/A")
+                                                    <br />
+                                                    @(rigComponent.Colours)
+                                                </td>
+
+                                                <td data-order='@(rigComponent.NextMaintenanceDate.HasValue ? rigComponent.NextMaintenanceDate.Value.ToString("yyyy-MM-dd") : "")'>
+                                                    @if (rigComponent.SupplerOrderStatus == (int)SupplierOrderStatus.Complete && rigComponent.RecievedDate.HasValue)
+                                                    {
+                                                        <div class='badge badge-success'>Recieved</div>
+                                                    }
+                                                    @if (rigComponent.SupplerOrderStatus == (int)SupplierOrderStatus.Planned) //TODO: && !rigComponent.PurchaseDate.HasValue())
+                                                    {
+                                                        <div class='badge badge-info'>
+                                                            Planned
+                                                            @if (rigComponent.RequiredDate.HasValue)
+                                                            {
+                                                                <span>@($"(req. {@rigComponent.RequiredDate.Value.ToShortDateString()})")</span>
+                                                                //TODO: Test
+                                                            }
+                                                        </div>
+                                                    }
+                                                    @if (rigComponent.SupplerOrderStatus == (int)SupplierOrderStatus.InProduction || rigComponent.SupplerOrderStatus == (int)SupplierOrderStatus.CompleteAwaitingPayment)
+                                                    {
+
+                                                        <div class='badge @(rigComponent.ExpectedDate.HasValue && rigComponent.ExpectedDate < DateTime.Now ? "badge-danger" : "badge-warning")'>
+                                                            @(rigComponent.SupplerOrderStatus == (int)SupplierOrderStatus.InProduction ? "Expected" : "Payment Due")
+                                                            @(rigComponent.ExpectedDate.HasValue ? rigComponent.ExpectedDate.Value.ToShortDateString() : "?")
+                                                        </div>
+                                                    }
+
+                                                    @if (rigComponent.SoldDate.HasValue)
+                                                    {
+                                                        <div class='badge badge-dark'>Sold @rigComponent.SoldDate.Value.ToString("dd/MM/yyyy")</div>
+                                                    }
+
+                                                    <br />
+                                                    @(!rigComponent.Serviceable ? Html.Raw("<div class='badge badge-danger'>Unserviceable</div>") : "")
+
+                                                    @if (rigComponent.NextMaintenanceDate.HasValue && rigComponent.NextMaintenanceDate.Value < DateTime.Now.AddDays(365))
+                                                    {
+                                                        <div class='badge @(rigComponent.NextMaintenanceDate.Value < DateTime.Now.AddDays(183) ? "badge-danger" : "badge-warning")'>
+                                                            Service
+                                                            @(rigComponent.NextMaintenanceDate.Value.ToShortDateString())
+                                                        </div>
+                                                    }
+                                                    else
+                                                    {
+
+                                                    }
+
+                                                </td>
+
+                                                @* <td data-order='@(rigComponent.LastMoveDate.HasValue ? rigComponent.LastMoveDate.Value.ToString("yyyy-MM-dd"): "")'>
+                                        @(rigComponent.LastMoveDate.HasValue ? rigComponent.LastMoveDate.Value.ToString("dd/MM/yyyy") : "-")
+                                        <br />
+                                        @rigComponent.MoveCount
+                                        </td> *@
+
+                                                @* <td>@rigComponent.StockValue.ToString("000")</td> *@
+                                                <td>@rigComponent.ListPrice.ToString("£0")</td>
+
+                                                <td>
+                                                    <a class="btn btn-default" href="@Url.Action("EditRigComponent", "RigManagement", new { @rigComponentId = rigComponent.ComponentId })">
+                                                        <i class="fas fa-pencil-alt"></i>
+                                                        Edit
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        }
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </section>
+</form>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
+<script>
+    (function () {
+        new DataTable("#rigComponentsTable", {
+            pageLength: 100,
+            order: [[0, 'asc']],
+            lengthMenu: [50, 100, 500, 1000]
+        });
+    })();
+
+    $(document).ready(function () {
+
+        $("#searchOwnerType").change(function () {
+            console.log("changed ownertype", $("#searchOwnerType").val());
+
+            switch ($("#searchOwnerType").val()) {
+                case "0":
+                    //no
+                    $("#soldType").val("No");
+                    break;
+                case "2":
+                    //yes
+                    $("#soldType").val("Yes");
+                    break;
+                case "-1":
+                    //bank
+                    $("#soldType").val("");
+                    break;
+            }
+        });
+
+        var componentTypeId = $("#searchComponentType").data("value");
+        if (componentTypeId !== "") {
+            $("#searchComponentType option[value=" + componentTypeId + "]").attr('selected', 'selected');
+        }
+
+        var searchOwnerTypeId = $("#searchOwnerType").data("value");
+        if (searchOwnerTypeId !== "") {
+            $("#searchOwnerType option[value=" + searchOwnerTypeId + "]").attr('selected', 'selected');
+        }
+
+        var ServiceableTypeId = $("#ServiceableType").data("value");
+        if (ServiceableTypeId !== "") {
+            $("#ServiceableType option[value=" + ServiceableTypeId + "]").attr('selected', 'selected');
+        }
+
+        var searchSupplierOrderStatusId = $("#searchSupplierOrderStatus").data("value");
+        if (searchSupplierOrderStatusId !== "") {
+            $("#searchSupplierOrderStatus option[value=" + searchSupplierOrderStatusId + "]").attr('selected', 'selected');
+        }
+
+        // var webSaleListedTypeId = $("#webSaleListedType").data("value");
+        // if (webSaleListedTypeId !== "") {
+        //     $("#webSaleListedType option[value=" + webSaleListedTypeId + "]").attr('selected', 'selected');
+        // }
+
+        var webRentistedTypeId = $("#webRentistedType").data("value");
+        if (webRentistedTypeId !== "") {
+            $("#webRentistedType option[value=" + webRentistedTypeId + "]").attr('selected', 'selected');
+        }
+
+        var recievedTypeId = $("#recievedType").data("value");
+        if (recievedTypeId !== "") {
+            $("#recievedType option[value=" + recievedTypeId + "]").attr('selected', 'selected');
+        }
+
+        var soldTypeId = $("#soldType").data("value");
+        if (soldTypeId !== "") {
+            $("#soldType option[value=" + soldTypeId + "]").attr('selected', 'selected');
+        }
+
+        var deletedTypeId = $("#deletedType").data("value");
+        if (deletedTypeId !== "") {
+            $("#deletedType option[value=" + deletedTypeId + "]").attr('selected', 'selected');
+        }
+
+        var deletedTypeId = $("#searchNextMaintenance").data("value");
+        if (deletedTypeId !== "") {
+            $("#searchNextMaintenance option[value=" + deletedTypeId + "]").attr('selected', 'selected');
+        }
+
+        $("#PlannedPurchasesButton").click(function (e) {
+            e.preventDefault();
+            $('#searchOwnerType option[value="-1"]').attr('selected', 'selected'); //All
+            $('#soldType option[value=""]').attr('selected', 'selected'); //All
+            $('#searchSupplierOrderStatus option[value="0"]').attr('selected', 'selected'); //Planned
+            $('#searchServiceable option[value=""]').attr('selected', 'selected'); //All
+            //$('#SearchRigComponents').trigger("click");
+            return false;
+        });
+
+        $("#IncomingAADsButton").click(function (e) {
+            e.preventDefault();
+            $('#searchComponentType option[value="3"]').attr('selected', 'selected')
+            $('#searchOwnerType option[value="-1"]').attr('selected', 'selected'); //All
+            $('#soldType option[value=""]').attr('selected', 'selected'); //All
+            $('#searchSupplierOrderStatus option[value=""]').attr('selected', 'selected'); //All
+            $('#searchServiceable option[value=""]').attr('selected', 'selected'); //All
+            $('#recievedType option[value="No"]').attr('selected', 'selected'); //No
+            //$('#SearchRigComponents').trigger("click");
+            return false;
+        });
+
+        $("#IncomingCanopiesButton").click(function (e) {
+            e.preventDefault();
+            $('#searchComponentType option[value="10"]').attr('selected', 'selected')
+            $('#searchOwnerType option[value="-1"]').attr('selected', 'selected'); //All
+            $('#soldType option[value=""]').attr('selected', 'selected'); //All
+            $('#searchSupplierOrderStatus option[value=""]').attr('selected', 'selected'); //All
+            $('#searchServiceable option[value=""]').attr('selected', 'selected'); //All
+            $('#recievedType option[value="No"]').attr('selected', 'selected'); //No
+            //$('#SearchRigComponents').trigger("click");
+            return false;
+        });
+
+        $("#IncomingContainersButton").click(function (e) {
+            e.preventDefault();
+            $('#searchComponentType option[value="0"]').attr('selected', 'selected')
+            $('#searchOwnerType option[value="-1"]').attr('selected', 'selected'); //All
+            $('#soldType option[value=""]').attr('selected', 'selected'); //All
+            $('#searchSupplierOrderStatus option[value=""]').attr('selected', 'selected'); //All
+            $('#searchServiceable option[value=""]').attr('selected', 'selected'); //All
+            $('#recievedType option[value="No"]').attr('selected', 'selected'); //No
+            //$('#SearchRigComponents').trigger("click");
+            return false;
+        });
+
+        $("#AADServicesButton").click(function (e) {
+            e.preventDefault();
+            $('#searchComponentType option[value="3"]').attr('selected', 'selected') //AAD
+            $('#searchOwnerType option[value="-1"]').attr('selected', 'selected'); //All
+            $('#soldType option[value=""]').attr('selected', 'selected'); //All
+            $('#searchSupplierOrderStatus option[value=""]').attr('selected', 'selected'); //All
+            $('#searchServiceable option[value=""]').attr('selected', 'selected'); //All
+            $('#searchNextMaintenance option[value="6"]').attr('selected', 'selected'); //No
+            //$('#SearchRigComponents').trigger("click");
+            return false;
+        });
+
+        $("#AADServicesInProgressButton").click(function (e) {
+            e.preventDefault();
+            $('#searchComponentType option[value="3"]').attr('selected', 'selected') //AAD
+            $('#searchOwnerType option[value="-1"]').attr('selected', 'selected'); //All
+            $('#soldType option[value=""]').attr('selected', 'selected'); //All
+            $('#searchSupplierOrderStatus option[value=""]').attr('selected', 'selected'); //All
+            $('#searchServiceable option[value="UnServiceable"]').attr('selected', 'selected'); //Marked as not servicable when sending
+            $('#searchNextMaintenance option[value="6"]').attr('selected', 'selected'); //No
+            //$('#SearchRigComponents').trigger("click");
+            return false;
+        });
+
+        $("#MainServicesButton").click(function (e) {
+            e.preventDefault();
+            $('#searchComponentType option[value="2"]').attr('selected', 'selected') //AAD
+            $('#searchOwnerType option[value="-1"]').attr('selected', 'selected'); //All
+            $('#soldType option[value=""]').attr('selected', 'selected'); //All
+            $('#searchSupplierOrderStatus option[value=""]').attr('selected', 'selected'); //All
+            $('#searchServiceable option[value=""]').attr('selected', 'selected'); //All
+            $('#searchNextMaintenance option[value="12"]').attr('selected', 'selected'); //No
+            //$('#SearchRigComponents').trigger("click");
+            return false;
+        });
+
+
+    });
+</script>

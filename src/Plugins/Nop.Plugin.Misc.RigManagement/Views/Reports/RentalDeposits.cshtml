@@ -1,0 +1,86 @@
+﻿@model RentalDepositsSearchModel
+
+@{
+    Layout = "_AdminLayout";
+    //page title
+    ViewBag.PageTitle = "Rental Deposits";
+    //active menu item (system name)
+    NopHtml.SetActiveMenuItemSystemName("RentalDepositsReport");
+}
+
+
+<form asp-controller="Report" asp-action="RentalDeposits" method="post">
+    <div class="content-header clearfix">
+        <h1 class="float-left">
+            Rental Deposits
+        </h1>
+        <div class="float-right">
+            &nbsp;
+        </div>
+    </div>
+
+    <section class="content">
+        <div class="container-fluid">
+            <div class="form-horizontal">
+                <div class="cards-group">
+
+                    <div class="card card-default">
+                        <div class="card-body">
+                            <table id="depositsTable" class="table table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Customer Name</th>
+                                        <th>Deposit Amount</th>
+                                        <th>Deposit Placed Date</th>
+                                        <th>Rental Return Date</th>
+                                        <th>Days</th>
+                                        <th>Deposit Order</th>
+                                        <th>Refunded</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.Deposits)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <a href="@Url.Action("EditCustomer", "RigManagement", new { @customerId = item.CustomerId })">
+                                                    @item.CustomerName
+                                                </a>
+                                                
+                                            </td>
+                                            <td>@item.DepositAmount</td>
+                                            <td>@item.DepositPlacedDate?.ToString("dd/MM/yy")</td>
+                                            <td>@item.RentalReturnDate?.ToString("dd/MM/yy")</td>
+                                            <td>@item.DaysSinceReturn</td>
+                                            <td>
+                                                @if(item.DepositOrderId.HasValue){
+                                                    <a target="_blank" href="@Url.Action("Edit", "Order", new { @id = item.DepositOrderId })">
+                                                        #@item.DepositOrderId
+                                                    </a>
+                                                }
+                                            </td>
+                                            <td>@item.DepositOrderRefundedAmount</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</form>
+
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
+<script>
+    (function() {
+        new DataTable("#depositsTable", {
+            pageLength: 50,
+            lengthMenu: [50, 100, 500, 1000],
+            order: [[4, 'desc'],[1, 'desc'], [3, 'desc']]
+        });
+    })();
+
+</script>

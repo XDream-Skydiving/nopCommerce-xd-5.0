@@ -1,0 +1,46 @@
+﻿@model Nop.Plugin.Misc.RigManagement.Models.ViewRigComponentModel
+@{
+    ViewBag.PageTitle = $"Add New Rig Component";
+    Layout = "_AdminLayout";
+    NopHtml.SetActiveMenuItemSystemName("ListRigComponents");
+}
+<link rel="stylesheet" href="~/lib_npm/ionicons/css/ionicons.min.css" />
+
+<form asp-controller="RigManagement" asp-action="AddRigComponent" method="post">
+    <div class="content-header clearfix">
+        <h1 class="float-left">
+            Add New Rig Component
+            <small>
+                <i class="fas fa-arrow-circle-left"></i>
+                <a asp-action="ListRigComponents">back to component list</a>
+            </small>
+        </h1>
+        <div class="float-right">
+            <button type="submit" name="save" class="btn btn-primary">
+                <i class="far fa-save"></i>
+                @T("Admin.Common.Save")
+            </button>
+            <button type="submit" name="save-continue" class="btn btn-primary">
+                <i class="far fa-save"></i>
+                @T("Admin.Common.SaveContinue")
+            </button>
+            </div>
+    </div>
+    @await Html.PartialAsync("~/Plugins/Misc.RigManagement/Views/RigComponents/_CreateOrUpdate.cshtml", Model)
+</form>
+
+@* <script>
+    $(document).ready(function () {
+        $('#ComponentTypeId').css('border', '1px solid red');
+        $('#ComponentTypeId').prop('required', true);
+
+        $('#ModelName').css('border', '1px solid red');
+        $('#ModelName').prop('required', true);
+
+        $('#ModelSizeType').css('border', '1px solid red');
+        $('#ModelSizeType').prop('required', true);
+
+        $('#HarnessMLW').css('border', '1px solid red');
+        $('#Colours').css('border', '1px solid red');
+    });
+</script> *@

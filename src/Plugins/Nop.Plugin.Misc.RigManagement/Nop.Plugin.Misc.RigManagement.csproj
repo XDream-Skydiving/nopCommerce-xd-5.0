@@ -1,0 +1,259 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<Copyright>Copyright © 2023 XDream Skydiving</Copyright>
+		<Company>XDream Ltd</Company>
+		<Authors>Joe Connolly</Authors>
+		<PackageLicenseUrl>https://github.com/jack-bradford/XDNOP45</PackageLicenseUrl>
+		<PackageProjectUrl></PackageProjectUrl>
+		<RepositoryUrl></RepositoryUrl>
+		<RepositoryType>Git</RepositoryType>
+		<OutputPath>..\..\Presentation\Nop.Web\Plugins\Misc.RigManagement</OutputPath>
+		<OutDir>$(OutputPath)</OutDir>
+		<!--Set this parameter to true to get the dlls copied from the NuGet cache to the output of your    project. You need to set this parameter to true if your plugin has a nuget package to ensure that   the dlls copied from the NuGet cache to the output of your project-->
+		<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+	  <Optimize>False</Optimize>
+	</PropertyGroup>
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+	  <Optimize>False</Optimize>
+	</PropertyGroup>
+  <PropertyGroup>
+    <CopyRefAssembliesToPublishDirectory>true</CopyRefAssembliesToPublishDirectory>
+  </PropertyGroup>
+  <ItemGroup>
+	  <None Remove="plugin.json" />
+	  <None Remove="Views\AddRig.cshtml" />
+	  <None Remove="Views\AddRigComponent.cshtml" />
+	  <None Remove="Views\Components\HomePageWidget.cshtml" />
+	  <None Remove="Views\Customers\Edit.cshtml" />
+	  <None Remove="Views\Customers\List.cshtml" />
+	  <None Remove="Views\Customers\_CreateOrUpdate.Info.cshtml" />
+	  <None Remove="Views\Customers\_Edit.RentalTransactions.cshtml" />
+	  <None Remove="Views\Index.cshtml" />
+	  <None Remove="Views\Moves\CancelMovePopup.cshtml" />
+	  <None Remove="Views\Moves\ComponentMoveCreatePopup.cshtml" />
+	  <None Remove="Views\Moves\ComponentMoveEditPopup.cshtml" />
+	  <None Remove="Views\Moves\_CreateOrUpdate.MoveRecord.cshtml" />
+	  <None Remove="Views\Reports\Index.cshtml" />
+	  <None Remove="Views\Reports\PlannedMoves.cshtml" />
+	  <None Remove="Views\Reports\ShortTermHireData.cshtml" />
+	  <None Remove="Views\RigComponents\_CreateOrUpdate.cshtml" />
+	  <None Remove="Views\RigComponents\_CreateOrUpdate.Info.cshtml" />
+	  <None Remove="Views\RigComponents\_CreateOrUpdate.Maintenance.cshtml" />
+	  <None Remove="Views\RigComponents\_CreateOrUpdate.MoveRecords.cshtml" />
+	  <None Remove="Views\RigComponents\_CreateOrUpdate.Purchasing.cshtml" />
+	  <None Remove="Views\RigComponents\_CreateOrUpdate.RentalCustomers.cshtml" />
+	  <None Remove="Views\RigComponents\_CreateOrUpdate.Selling.cshtml" />
+	  <None Remove="Views\Rigs\Create.cshtml" />
+	  <None Remove="Views\Rigs\Edit.cshtml" />
+	  <None Remove="Views\Rigs\List.cshtml" />
+	  <None Remove="Views\Rigs\_CreateOrUpdate.AvailableComponents.cshtml" />
+	  <None Remove="Views\Rigs\_CreateOrUpdate.ComponentHistoryTable.cshtml" />
+	  <None Remove="Views\Rigs\_CreateOrUpdate.ComponentsTable.cshtml" />
+	  <None Remove="Views\Rigs\_CreateOrUpdate.CurrentComponents.cshtml" />
+	  <None Remove="Views\Rigs\_CreateOrUpdate.info.cshtml" />
+	  <None Remove="Views\Rigs\_CreateOrUpdate.RentalTransactions.cshtml" />
+	  <None Remove="Views\Rigs\_CreateOrUpdate.RentalTransactionSummary.cshtml" />
+	  <None Remove="Views\Rigs\_CreateOrUpdate.SaleDescription.cshtml" />
+	  <None Remove="Views\Rigs\_CreateOrUpdate.UpcomingComponents.cshtml" />
+	  <None Remove="Views\ViewRig.cshtml" />
+	  <None Remove="Views\ViewRigComponent.cshtml" />
+	  <None Remove="Views\ViewRigComponents.cshtml" />
+	  <None Remove="Views\_ViewImports.cshtml" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\..\Libraries\Nop.Services\Nop.Services.csproj" />
+		<ProjectReference Include="..\..\Presentation\Nop.Web.Framework\Nop.Web.Framework.csproj" />
+		<ProjectReference Include="..\..\Presentation\Nop.Web\Nop.Web.csproj" />
+		<ClearPluginAssemblies Include="$(MSBuildProjectDirectory)\..\..\Build\ClearPluginAssemblies.proj" />
+	</ItemGroup>
+	<ItemGroup>
+	  <Content Include="plugin.json">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Views\Components\HomePageWidget.cshtml">
+	    <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+	    <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Views\Customers\_CreateOrUpdate.Info.cshtml">
+	    <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+	    <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Views\Customers\_CustomerAttributes.cshtml">
+	    <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+	    <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Views\Reports\RentalDeposits.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	    <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+	    <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+	  </Content>
+	  <Content Include="Views\Reports\RentalWaitingList.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	    <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+	    <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+	  </Content>
+	  <Content Include="Views\RigComponents\_CreateOrUpdate.RentalCustomers.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Views\Shared\RentalItemCreatePopup.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Views\Shared\RentalItemEditPopup.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Views\Customers\Edit.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Views\Customers\List.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Views\Shared\_CreateOrUpdate.RentalItem.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Views\Customers\_Edit.RentalPeriods.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Views\Customers\_Edit.RentalItems.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Views\Customers\_Edit.RentalTransactions.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Views\Customers\_Edit.RentalInfo.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	    <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+	    <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+	  </Content>
+	  <Content Include="Views\Moves\CancelMovePopup.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Views\Moves\ComponentMoveEditPopup.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Views\Moves\ComponentMoveCreatePopup.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Views\Moves\_CreateOrUpdate.MoveRecord.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Views\Reports\Index.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Views\Reports\ShortTermHireData.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	    <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+	    <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+	  </Content>
+	  <Content Include="Views\Reports\PlannedMoves.cshtml">
+	    <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+	    <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Views\RigComponents\_CreateOrUpdate.MoveRecords.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	    <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+	    <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+	  </Content>
+	  <Content Include="Views\RigComponents\_CreateOrUpdate.Maintenance.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	    <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+	    <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+	  </Content>
+	  <Content Include="Views\RigComponents\_CreateOrUpdate.Selling.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	    <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+	    <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+	  </Content>
+	  <Content Include="Views\RigComponents\_CreateOrUpdate.Purchasing.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	    <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+	    <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+	  </Content>
+	  <Content Include="Views\RigComponents\_CreateOrUpdate.Info.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	    <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+	    <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+	  </Content>
+	  <Content Include="Views\RigComponents\_CreateOrUpdate.cshtml">
+	    <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+	    <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Views\RigComponents\Edit.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Views\RigComponents\Create.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Views\Index.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Views\Rigs\Create.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Views\Rigs\Edit.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Views\Rigs\List.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Views\Rigs\_CreateOrUpdate.SaleDescription.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Views\Rigs\_CreateOrUpdate.RentalTransactionSummary.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Views\Rigs\_CreateOrUpdate.ComponentHistoryTable.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Views\Rigs\_CreateOrUpdate.RentalTransactions.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Views\Rigs\_CreateOrUpdate.ComponentsTable.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Views\Rigs\_CreateOrUpdate.Info.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Views\Rigs\_CreateOrUpdate.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Views\RigComponents\List.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Views\Rigs\_CreateOrUpdate.RentalCustomers.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	  <Content Include="Views\_ViewImports.cshtml">
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </Content>
+	</ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="Xero.NetStandard.OAuth2" Version="19.0.0" />
+		<PackageReference Include="Xero.NetStandard.OAuth2Client" Version="1.6.1" />
+	</ItemGroup>
+	<!--<ItemGroup>
+	  <PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" Version="8.3.0" />
+	  <PackageReference Include="Microsoft.IdentityModel.Tokens" Version="8.3.0" />
+	  <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.3.0" />
+	  <PackageReference Include="Xero.NetStandard.OAuth2" Version="9.2.0" />
+	  <PackageReference Include="Xero.NetStandard.OAuth2Client" Version="1.6.0" />
+	</ItemGroup>-->
+	<ItemGroup>
+	  <None Update="Views\Customers\_Edit.AddRentalTransaction.cshtml">
+	    <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+	    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+	  </None>
+	</ItemGroup>
+	<!-- This target execute after "Build" target -->
+	<Target Name="NopTarget" AfterTargets="Build">
+		<!-- Delete unnecessary libraries from plugins path -->
+		<MSBuild Projects="@(ClearPluginAssemblies)" Properties="PluginPath=$(MSBuildProjectDirectory)\$(OutDir)" Targets="NopClear" />
+	</Target>
+</Project>

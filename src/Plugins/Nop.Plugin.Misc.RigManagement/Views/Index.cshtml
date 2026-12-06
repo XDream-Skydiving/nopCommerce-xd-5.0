@@ -1,0 +1,164 @@
+﻿@model Nop.Plugin.Misc.RigManagement.Models.RigManagementIndexModel
+@{
+    Layout = "_AdminLayout";
+    NopHtml.SetActiveMenuItemSystemName("Rig Management Plugin");
+}
+
+
+<link rel="stylesheet" href="~/lib_npm/ionicons/css/ionicons.min.css" />
+
+<div class="content-header">
+    <div class="d-flex flex-row justify-content-between">
+
+        <h1>
+            Rig Management Overview
+        </h1>
+        <div class="float-right">
+            <a asp-action="AddRig" class="btn btn-primary">
+                <i class="fas fa-plus-square"></i>
+                New Rig
+            </a>
+
+            <a asp-action="AddRig" class="btn btn-primary">
+                <i class="fas fa-plus-square"></i>
+                New Rig Component
+            </a>
+        </div>
+
+    </div>
+</div>
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="row">
+                    <div class="col-md-12">
+
+                        <div class="card card-primary card-outline">
+                            <div class="card-header with-border clearfix">
+                                <div class="card-title"><i class="far fa-chart-bar"></i> Rig Management Overview</div>
+                                <div class="card-tools float-right">
+                                    <button type="button" class="btn btn-tool" data-card-widget="collapse"> <i class="fas fa-minus"></i> </button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    @*<div class="col-lg-4 col-6">
+                                        <a class="small-box bg-info" href="#">
+                                            <div class="inner">
+                                                <h3>@Model.TotalCompleteRigs</h3>
+                                                <p>Total Complete Rigs</p>
+                                            </div>
+                                            <div class="icon">
+                                                <i class="ion ion-bag"></i>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    <div class="col-lg-4 col-6">
+                                        <a class="small-box bg-yellow" href="#">
+                                            <div class="inner">
+                                                <h3>@Model.TotalRigs</h3>
+                                                <p>Total Rigs</p>
+                                            </div>
+                                            <div class="icon"><i class="ion ion-refresh"></i></div>
+                                        </a>
+                                    </div>*@
+                                    <div class="col-lg-4 col-6">
+                                        <a class="small-box bg-turquoise" href="@Url.Action("ListRigs", "RigManagement")">
+                                            <div class="inner">
+                                                <h3>@Model.TotalRigs</h3>
+                                                <p>View All Rigs</p>
+                                            </div>
+                                            <div class="icon"><i class="ion ion-pie-graph"></i></div>
+                                        </a>
+                                    </div>
+                                    <div class="col-lg-4 col-6">
+                                        <a class="small-box bg-turquoise" href="@Url.Action("ListRigComponents", "RigManagement")">
+                                            <div class="inner">
+                                                <h3>@Model.TotalRigComponents</h3>
+                                                <p>View All Rig Components</p>
+                                            </div>
+                                            <div class="icon"><i class="ion ion-pie-graph"></i></div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card card-primary card-outline">
+                            <div class="card-header with-border clearfix">
+                                <div class="card-title"><i class="fas fa-parachute-box"></i> Rigs</div>
+                                <div class="card-tools float-right">
+                                    <button type="button" class="btn btn-tool" data-card-widget="collapse"> <i class="fas fa-minus"></i> </button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <table class="table" id="rigsTable">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">#</th>
+                                            <th scope="col">Rig Name</th>
+                                            <th scope="col">Repack Due Date</th>
+                                            <th scope="col">Components</th>
+                                            <th scope="col">View / Edit</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @if (Model.Rigs != null)
+                                        {
+                                            @foreach (var rig in Model.Rigs)
+                                            {
+                                                <tr>
+                                                    <th>@rig.RigId</th>
+                                                    <td>@rig.Name</td>
+                                                    <td>@{
+
+                                                            if (rig.RepackDueDate.HasValue)
+                                                            {
+                                                                var repackDateOutput = "";
+
+                                                                repackDateOutput += rig.RepackDueDate.Value.ToShortDateString();
+                                                                repackDateOutput += $" ({Math.Floor((rig.RepackDueDate.Value - DateTime.UtcNow).TotalDays)} days) ";
+
+                                                                if (rig.RepackDueDate.Value < DateTime.UtcNow)
+                                                                {
+                                                                    repackDateOutput += "<span class='badge badge-danger'>Expired</span>";
+                                                                } 
+                                                                else
+                                                                {
+                                                                    repackDateOutput += "<span class='badge badge-success'>In Date</span>";
+                                                                }
+
+                                                                Html.Raw(repackDateOutput);
+                                                            }
+                                                            else 
+                                                            {
+                                                                <span class="badge badge-info">N/A</span>
+                                                            }
+
+                                                    }</td>
+                                                    <td><span class="badge badge-@(rig.IsCompleteRig ? "success" : "warning")">@rig.RigComponents</span></td>
+                                                    <td><a class="btn btn-default" href="@Url.Action("EditRig", "RigManagement", new { @rig.RigId })"><i class="fas fa-pencil-alt"></i>View / Edit</a></td>
+                                                </tr>
+                                            }
+                                        }
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap4.min.js"></script>
+<script>
+    (function() {
+        new DataTable("#rigsTable");
+    })();
+</script>

@@ -1,0 +1,50 @@
+﻿@model Nop.Plugin.Misc.RigManagement.Models.Popups.MoveInspectViewModel
+@{
+    Layout = "_AdminPopupLayout";
+
+    //page title
+    ViewBag.PageTitle = $"New Move {Model.RigComponentName}";
+    
+}
+
+<form asp-controller="RigManagement" asp-action="ComponentMoveCreatePopup"
+      asp-route-productId="@Context.Request.Query["componentId"]"
+      asp-route-btnId="@Context.Request.Query["btnId"]"
+      asp-route-formId="@Context.Request.Query["formId"]">
+    <section class="content">
+        <div class="container-fluid">
+            <div class="content-header clearfix">
+                <h1 class="float-left">
+                    Move / Inspect @Model.RigComponentName
+                </h1>
+                <h2>
+                    @Model.RigComponentColours
+                </h2>
+                
+            </div>
+            <div class="form-horizontal">
+                <nop-cards id="discount-cards">
+                    @await Html.PartialAsync("~/Plugins/Misc.RigManagement/Views/Moves/_CreateOrUpdate.MoveRecord.cshtml", Model)
+                </nop-cards>
+            </div>
+            <div class="content-footer">
+                <div class="float-right">
+                    @if (Model.NotificationLevel != "success")
+                    {
+                        <button type="submit" name="save" class="btn btn-primary">
+                            <i class="far fa-save"></i>
+                            @T("Admin.Common.Save") (Create)
+                        </button>
+                    }
+                    @if (Model.NotificationLevel == "success")
+                    {
+                        <button type="button" name="close" class="btn btn-primary" onclick="window.close();">
+                            <i class="far fa-times-circle"></i>
+                            Close
+                        </button>
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+</form>

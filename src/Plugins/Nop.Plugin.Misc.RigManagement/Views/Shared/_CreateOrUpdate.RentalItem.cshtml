@@ -1,0 +1,146 @@
+﻿@using Nop.Plugin.Misc.RigManagement.Enums;
+
+@model Nop.Plugin.Misc.RigManagement.Models.Popups.RentalItemViewModel
+
+@{
+    var currentCustomer = await workContext.GetCurrentCustomerAsync();
+}
+
+@if (ViewBag.RefreshPage == true)
+{
+    <script>
+        @* window.opener.document.forms['@(Context.Request.Query["formId"])'].setAttribute("style", "filter: blur(2px);"); *@
+
+        var sectionId = '@(Context.Request.Query["formId"])';
+        var sectionElement = window.opener.document.getElementById(sectionId);
+        if (sectionElement) {
+            sectionElement.setAttribute("style", "filter: blur(2px);");
+        }
+        
+        window.opener.location.reload(false);
+        window.close();
+    </script>
+}
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="form-horizontal">
+            <div class="form-horizontal">
+                <div class="cards-group">
+                    <div class="card card-default card-popup">
+
+                        @if (!string.IsNullOrEmpty(Model.Notification))
+                        {
+                            <div class="card-body">
+                                <div class="alert alert-@Model.NotificationLevel">@Html.Raw(Model.Notification)</div>
+                            </div>
+                        }
+
+                        @if (Model.NotificationLevel != "success")
+                        {
+
+                            @* <input type="hidden" name="RentalItemId" value="@Model.RentalItemId" /> *@
+
+                            <nop-card asp-name="rentalitem-details" asp-icon="fas fa-info" asp-title="Rental Item Details"
+                                      asp-hide-block-attribute-name="RentalItemHideDetailsBlock" asp-hide="false">
+                                <div class="card-body">
+
+                                    <div class="form-group row">
+                                        <div class="col-md-3">
+                                            <div class="label-wrapper">
+                                                <label for="customer">Customer Email</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-9">
+                                            @* <input type="hidden" name="CustomerId" value="@Model.CustomerId" /> *@
+                                            <input type="text" class="form-control" name="CustomerEmail" value="@Model.CustomerEmail" />
+                                            @Model.CustomerName
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group row">
+                                        <div class="col-md-3">
+                                            <div class="label-wrapper">
+                                                <label for="rig">Rig</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-9">
+                                            @* <input type="hidden" name="RigId" value="@Model.RigId" /> *@
+                                            <input type="text" id="RigNameTextbox" class="form-control" name="RigName" value="@Model.RigName" @(string.IsNullOrEmpty(Model.ComponentSN) ? "" : "disabled") />
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group row">
+                                        <div class="col-md-3">
+                                            <div class="label-wrapper">
+                                                <label for="component">Component S/N</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-9">
+                                            @* <input type="hidden" name="ComponentId" value="@Model.ComponentId" /> *@
+                                            <input type="text" id="ComponentSNTextbox" class="form-control" name="ComponentSN" value="@Model.ComponentSN" @(string.IsNullOrEmpty(Model.RigName) ? "" : "disabled") />
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group row">
+                                        <div class="col-md-3">
+                                            <div class="label-wrapper">
+                                                <label for="startDate">Start Date</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <input type="date" class="form-control" id="startDate" name="StartDate" value="@Model.StartDate?.ToString("yyyy-MM-dd")" />
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group row">
+                                        <div class="col-md-3">
+                                            <div class="label-wrapper">
+                                                <label for="endDate">End Date</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <input type="date" class="form-control" id="endDate" name="EndDate" value="@Model.EndDate?.ToString("yyyy-MM-dd")" />
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </nop-card>
+
+                        }
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    $(document).ready(function () {
+        $('#startDate').data('kendoDatePicker'); //.min(@(Model.StartDateMin?.ToString("yyyy-MM-dd")));
+        $('#endDate').data('kendoDatePicker');
+
+        // Function to handle disabling the other textbox
+        function handleTextboxBlur() {
+            var rigNameValue = $('#RigNameTextbox').val();
+            var componentSNValue = $('#ComponentSNTextbox').val();
+
+            if (rigNameValue) {
+                $('#ComponentSNTextbox').prop('disabled', true);
+            } else {
+                $('#ComponentSNTextbox').prop('disabled', false);
+            }
+
+            if (componentSNValue) {
+                $('#RigNameTextbox').prop('disabled', true);
+            } else {
+                $('#RigNameTextbox').prop('disabled', false);
+            }
+        }
+
+        // Attach blur event handlers
+        $('#RigNameTextbox').on('blur', handleTextboxBlur);
+        $('#ComponentSNTextbox').on('blur', handleTextboxBlur);
+    });
+</script>

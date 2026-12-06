@@ -1,0 +1,51 @@
+﻿@using Nop.Plugin.Misc.RigManagement.Enums
+@model Nop.Plugin.Misc.RigManagement.Models.ViewRigModel
+
+@if (Model.LastInspection != null)
+{
+    <div class="form-group row">
+        <div class="col-md-3 d-flex">
+            <div class="label-wrapper">
+                <span>Last Main Inspection Date</span>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <span>@Model.LastInspection.MoveDate?.ToString()</span>
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <div class="col-md-3 d-flex">
+            <div class="label-wrapper">
+                <span>Last Main Inspection AAD Count</span>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <span>@Model.LastInspection.RigToAADJumpCount?.ToString()</span>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-3 d-flex">
+            <div class="label-wrapper">
+                <span>Rentals Since Last Inspection</span>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <span>@Model.RentalsSinceLastInspection</span>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md-3 d-flex">
+            <div class="label-wrapper">
+                <span>Expected AAD Count</span>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <span>
+                @(
+                    Model.LastInspection.RigToAADJumpCount.HasValue ? (Model.LastInspection.RigToAADJumpCount.Value + Model.RentalsSinceLastInspection).ToString() : ""
+                    )
+            </span>
+        </div>
+    </div>
+}

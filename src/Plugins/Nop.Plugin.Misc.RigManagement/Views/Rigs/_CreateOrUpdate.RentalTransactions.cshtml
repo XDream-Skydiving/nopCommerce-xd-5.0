@@ -1,0 +1,60 @@
+﻿@using Nop.Plugin.Misc.RigManagement.Enums
+@using Nop.Plugin.Misc.RigManagement.Models
+@using Nop.Plugin.Misc.RigManagement.Entities
+@using Nop.Plugin.Misc.RigManagement.Domain
+@using Nop.Plugin.Misc.RigManagement.Models.Popups
+
+@model List<ViewRentalTransactionModel>
+
+<div class="card-body">
+
+    <table class="table" id="rentalTransactions">
+        <thead>
+            <tr>
+                <th scope="col">User</th>
+                <th scope="col">Type</th>
+                <th scope="col">Start Time</th>
+                <th scope="col">End Time</th>
+                <th scope="col">State</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null)
+            {
+                @foreach (var transaction in Model)
+                {
+                    <tr class="@(transaction.TransactionType == (int)TransactionType.PackJob ? "table-primary" : "table-success")">
+                        <th>
+                            <a href="@Url.Action("EditCustomer", "RigManagement", new { customerId = @transaction.CustomerId})">@transaction.CustomerName</a>
+                        </th>
+
+                        <td>
+                            @((TransactionType)transaction.TransactionType)
+                        </td>
+
+                        <td data-order='@(transaction.TransactionStartDate.ToString("yyyy-MM-dd HH:mm"))'>
+                            @(transaction.TransactionStartDate.ToString("dd MMM yyyy HH:mm"))
+                        </td>
+
+                        <td data-order='@(transaction.TransactionEndDate.HasValue ? transaction.TransactionEndDate.Value.ToString("yyyy-MM-dd HH:mm") : "")'>
+                            @(transaction.TransactionEndDate.HasValue ? transaction.TransactionEndDate.Value.ToString("dd MMM yyyy HH:mm") : "-")
+                        </td>
+
+                        <td>
+                            @((TransactionState)transaction.TransactionState)
+                        </td>
+                        
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
+
+<script>
+    (function () {
+        new DataTable("#rentalTransactions", {
+            "ordering": false
+        });
+    })();
+</script>

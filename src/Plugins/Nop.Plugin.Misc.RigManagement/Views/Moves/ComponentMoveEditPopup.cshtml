@@ -1,0 +1,57 @@
+﻿@model Nop.Plugin.Misc.RigManagement.Models.Popups.MoveInspectViewModel
+@{
+    Layout = "_AdminPopupLayout";
+
+    //page title
+    ViewBag.PageTitle = $"Update Move {Model.RigComponentName}";
+}
+
+<form asp-controller="RigManagement" asp-action="ComponentMoveEditPopup"
+      asp-route-componentId="@Context.Request.Query["componentId"]"
+      asp-route-btnId="@Context.Request.Query["btnId"]"
+      asp-route-formId="@Context.Request.Query["formId"]">
+    <section class="content">
+        <div class="container-fluid">
+            <div class="content-header clearfix">
+                <h1 class="float-left">
+                    Complete Move / Inspect @Model.RigComponentName
+                </h1>
+                <br />
+                <h2>
+                    @Model.RigComponentColours
+                </h2>
+
+            </div>
+            <div class="form-horizontal">
+                <nop-cards id="discount-cards">
+                    @await Html.PartialAsync("~/Plugins/Misc.RigManagement/Views/Moves/_CreateOrUpdate.MoveRecord.cshtml", Model)
+                </nop-cards>
+            </div>
+            <div class="content-footer">
+                <div class="float-right">
+                    @if (Model.NotificationLevel != "success")
+                    {
+                        <button type="submit" name="save" class="btn btn-primary">
+                            <i class="far fa-save"></i>
+                            @T("Admin.Common.Save") (Update)
+                        </button>
+
+                        @if (!Model.IsComplete){
+                            <button type="submit" name="DeleteMove" class="btn btn-danger">
+                                <i class="far fa-trash-alt"></i>
+                                Cancel (Delete)
+                            </button>
+                        }
+                    }
+                    @if (Model.NotificationLevel == "success")
+                    {
+                        <button type="button" name="close" class="btn btn-primary" onclick="window.close();">
+                            <i class="far fa-times-circle"></i>
+                            Close
+                        </button>
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+</form>

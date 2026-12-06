@@ -1,0 +1,112 @@
+﻿@model Nop.Plugin.Misc.RigManagement.Models.ViewRigComponentModel
+
+<div class="card-body" style='border-left: 5px solid @(Model.SoldDate.HasValue ? "green" : "white");'>
+
+    <div class="form-group row">
+        <div class="col-md-3">
+            <div class="label-wrapper">
+                <nop-label asp-for="OwnerType" />
+                <div class="ico-help" title="OwnerType">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <select class="form-control" name="OwnerType" id="ownerTypeId" data-ownerTypeId="@Model.OwnerType">
+                <option value="0">XDream</option>
+                <option value="2">Customer</option>
+            </select>
+            <span asp-validation-for="OwnerType"></span>
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <div class="col-md">
+            <div class="label-wrapper">
+                <nop-label asp-for="ListPrice" />
+                <div class="ico-help" title="ListPrice">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="ListPrice" />
+            <span asp-validation-for="ListPrice"></span>
+        </div>
+    </div>
+    @*TODO: VAT Helper (boxes for ex Vat and inc VAT input, auto calculate the other)*@
+    @*TODO: Margin helper (calculate difference between purchase price and sale price)*@
+    <div class="form-group row">
+        <div class="col-md">
+            <div class="label-wrapper">
+                <nop-label asp-for="MinSalePrice" />
+                <div class="ico-help" title="MinSalePrice">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="MinSalePrice" />
+            <span asp-validation-for="MinSalePrice"></span>
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <div class="col-md">
+            <div class="label-wrapper">
+                <nop-label asp-for="SoldDate" />
+                <div class="ico-help" title="SoldDate">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="SoldDate" />
+            <span asp-validation-for="SoldDate"></span>
+            <span>Adding a sold date will set owner type to Customer. </span>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md">
+            <div class="label-wrapper">
+                <nop-label asp-for="SoldPrice" />
+                <div class="ico-help" title="SoldPrice">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            <nop-editor asp-for="SoldPrice" />
+            <span asp-validation-for="SoldPrice"></span>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md">
+            <div class="label-wrapper">
+                <nop-label asp-for="SoldLink" />
+                <div class="ico-help" title="SoldLink">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            @Html.TextBoxFor(t => t.SoldLink, new { @class = "form-control", Value = "" })
+            <span asp-validation-for="SoldLink"></span>
+        </div>
+    </div>
+    <div class="form-group row">
+        <div class="col-md">
+            <div class="label-wrapper">
+                <nop-label asp-for="SoldTo" />
+                <div class="ico-help" title="SoldTo">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-9">
+            @Html.TextBoxFor(t => t.SoldTo, new { @class = "form-control", Value = "" })
+            <span asp-validation-for="SoldTo"></span>
+        </div>
+    </div>
+
+</div>
