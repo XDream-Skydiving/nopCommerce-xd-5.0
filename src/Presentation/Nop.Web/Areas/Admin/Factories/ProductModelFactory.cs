@@ -968,14 +968,14 @@ public partial class ProductModelFactory : IProductModelFactory
             model.RecurringCycleLength = 100;
             model.RecurringTotalCycles = 10;
             model.RentalPriceLength = 1;
-            model.StockQuantity = 10000;
+            model.StockQuantity = 0; //XD Update
             model.NotifyAdminForQuantityBelow = 1;
             model.OrderMinimumQuantity = 1;
             model.OrderMaximumQuantity = 10000;
             model.TaxCategoryId = _taxSettings.DefaultTaxCategoryId;
             model.UnlimitedDownloads = true;
             model.IsShipEnabled = true;
-            model.AllowCustomerReviews = true;
+            model.AllowCustomerReviews = false; //XD Update
             model.Published = true;
             model.VisibleIndividually = true;
         }

@@ -1295,7 +1295,8 @@ public partial class CommonModelFactory : ICommonModelFactory
     {
         var model = new CommonStatisticsModel
         {
-            NumberOfOrders = (await _orderService.SearchOrdersAsync(pageIndex: 0, pageSize: 1, getOnlyTotalCount: true)).TotalCount
+            NumberOfOrders = (await _orderService.SearchOrdersAsync(pageIndex: 0, pageSize: 1, getOnlyTotalCount: true, osIds: new List<int> { 10, 20 })).TotalCount,
+            NumberOfProducts = (await _productService.SearchProductsAsync()).TotalCount
         };
 
         var customerRoleIds = new[] { (await _customerService.GetCustomerRoleBySystemNameAsync(NopCustomerDefaults.RegisteredRoleName)).Id };
@@ -1306,9 +1307,11 @@ public partial class CommonModelFactory : ICommonModelFactory
         model.NumberOfPendingReturnRequests = (await _returnRequestService.SearchReturnRequestsAsync(rs: returnRequestStatus,
             pageIndex: 0, pageSize: 1, getOnlyTotalCount: true)).TotalCount;
 
+        //XD Update: Published only
         model.NumberOfLowStockProducts =
-            (await _productService.GetLowStockProductsAsync(getOnlyTotalCount: true)).TotalCount +
-            (await _productService.GetLowStockProductCombinationsAsync(getOnlyTotalCount: true)).TotalCount;
+            (await _productService.GetLowStockProductsAsync(loadPublishedOnly: true, getOnlyTotalCount: true)).TotalCount +
+            (await _productService.GetLowStockProductCombinationsAsync(loadPublishedOnly: true, getOnlyTotalCount: true)).TotalCount;
+
 
         return model;
     }
