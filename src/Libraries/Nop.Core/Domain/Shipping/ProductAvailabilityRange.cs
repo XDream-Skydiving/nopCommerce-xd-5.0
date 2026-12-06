@@ -1,4 +1,4 @@
-using Nop.Core.Domain.Localization;
+﻿using Nop.Core.Domain.Localization;
 
 namespace Nop.Core.Domain.Shipping;
 
@@ -7,6 +7,13 @@ namespace Nop.Core.Domain.Shipping;
 /// </summary>
 public partial class ProductAvailabilityRange : BaseEntity, ILocalizedEntity
 {
+
+    //XD Update
+    /// <summary>
+    /// Gets or sets the name
+    /// </summary>
+    public string InternalName { get; set; }
+
     /// <summary>
     /// Gets or sets the name
     /// </summary>

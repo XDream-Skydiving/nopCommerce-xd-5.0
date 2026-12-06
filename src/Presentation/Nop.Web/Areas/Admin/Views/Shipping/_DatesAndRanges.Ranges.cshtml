@@ -13,6 +13,10 @@
         LengthMenu = Model.ProductAvailabilityRangeSearchModel.AvailablePageSizes,
         ColumnCollection = new List<ColumnProperty>
         {
+            new ColumnProperty(nameof(ProductAvailabilityRangeModel.InternalName))
+            {
+                Title = T("Admin.Configuration.Shipping.ProductAvailabilityRanges.Fields.InternalName").Text
+            },
             new ColumnProperty(nameof(ProductAvailabilityRangeModel.Name))
             {
                 Title = T("Admin.Configuration.Shipping.ProductAvailabilityRanges.Fields.Name").Text

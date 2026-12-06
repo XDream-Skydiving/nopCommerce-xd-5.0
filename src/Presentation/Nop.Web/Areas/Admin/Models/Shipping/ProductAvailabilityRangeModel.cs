@@ -19,6 +19,9 @@ public partial record ProductAvailabilityRangeModel : BaseNopEntityModel, ILocal
 
     #region Properties
 
+    [NopResourceDisplayName("Admin.Configuration.Shipping.ProductAvailabilityRanges.Fields.InternalName")]
+    public string InternalName { get; set; }
+
     [NopResourceDisplayName("Admin.Configuration.Shipping.ProductAvailabilityRanges.Fields.Name")]
     public string Name { get; set; }
 

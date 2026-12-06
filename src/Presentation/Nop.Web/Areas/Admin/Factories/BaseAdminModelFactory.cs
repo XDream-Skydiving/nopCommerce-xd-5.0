@@ -893,7 +893,8 @@ public partial class BaseAdminModelFactory : IBaseAdminModelFactory
         //prepare available product availability ranges
         var availableProductAvailabilityRanges = await _dateRangeService.GetAllProductAvailabilityRangesAsync();
         foreach (var range in availableProductAvailabilityRanges)
-            items.Add(new SelectListItem { Value = range.Id.ToString(), Text = range.Name });
+            items.Add(new SelectListItem { Value = range.Id.ToString(), Text = $"{range.InternalName} - {range.Name}" }); //XD updated to show internal name as well, so that admin can differentiate between ranges with same name
+        //items.Add(new SelectListItem { Value = range.Id.ToString(), Text = range.Name });
 
         //insert special item for the default value
         await PrepareDefaultItemAsync(items, withSpecialDefaultItem, defaultItemText);
