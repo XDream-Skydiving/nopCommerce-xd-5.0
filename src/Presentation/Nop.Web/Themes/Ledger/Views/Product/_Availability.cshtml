@@ -8,6 +8,8 @@
 }
 @if (!string.IsNullOrWhiteSpace(Model.StockAvailability) || Model.DisplayBackInStockSubscription)
 {
+    @if (!Model.DisableBuyButton)
+    {
     <div class="availability">
         @if (!string.IsNullOrWhiteSpace(Model.StockAvailability))
         {
@@ -29,4 +31,9 @@
         }
         @await Html.PartialAsync("_BackInStockSubscription", Model)
     </div>
+    }
+    else
+    {
+        <p>@T("Products.Availability.Buybuttondisabled")</p>
+    }
 }

@@ -1826,14 +1826,14 @@ input[type="button"] {
   font-size: 13px;
   margin: 4px 0 10px;
 }
-.overview .stock .value {
-  display: inline-block;
-  font-weight: 600;
-  background: blue;
-  color: pink;
-  border-radius: var(--lg-radius-pill);
-  padding: 4px 12px;
-}
+  .overview .stock .value {
+    display: inline-block;
+    font-weight: 600;
+    background: var(--lg-accent);
+    color: var(--lg-warning-soft);
+    border-radius: var(--lg-radius-pill);
+    padding: 4px 12px;
+  }
 
   .overview .stock.in-stock .value {
     color: var(--lg-success);

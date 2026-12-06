@@ -1527,8 +1527,8 @@ public partial class ProductModelFactory : IProductModelFactory
             ShowGtin = _catalogSettings.ShowGtin,
             Gtin = product.Gtin,
             ManageInventoryMethod = product.ManageInventoryMethod,
-            //DisableBuyButton = product.DisableBuyButton, //XD Update
-            //Weight = product.Weight, //XD update
+            DisableBuyButton = product.DisableBuyButton, //XD Update
+            Weight = product.Weight, //XD update
             StockAvailability = await _productService.FormatStockMessageAsync(product, string.Empty),
             StockAvailabilityCssClass = await _productService.GetStockCssClass(product, string.Empty), //XD UPdate
             HasSampleDownload = product.IsDownload && product.HasSampleDownload,
