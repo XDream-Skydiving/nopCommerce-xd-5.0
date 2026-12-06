@@ -2,7 +2,8 @@
 
 @{
     //page title
-    ViewBag.PageTitle = T("Admin.Orders.EditOrderDetails").Text;
+    ViewBag.PageTitle = $"#{Model.CustomOrderNumber} ({Model.BillingAddress?.FirstName} {Model.BillingAddress?.LastName}) -  {T("Admin.Orders.EditOrderDetails").Text}"; //XD Update
+    
     //active menu item (system name)
     NopHtml.SetActiveMenuItemSystemName("Orders");
 }

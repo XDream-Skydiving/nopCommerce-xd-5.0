@@ -4,7 +4,7 @@
 
 @{
     //page title
-    ViewBag.PageTitle = T("Admin.Catalog.Products.EditProductDetails").Text;
+    ViewBag.PageTitle = $"{Model.Name} - {T("Admin.Catalog.Products.EditProductDetails").Text}"; //XD Update
     //active menu item (system name)
     NopHtml.SetActiveMenuItemSystemName("Products");
 }

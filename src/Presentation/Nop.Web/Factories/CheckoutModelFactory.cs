@@ -407,6 +407,7 @@ public partial class CheckoutModelFactory : ICheckoutModelFactory
                 var rate = await _currencyService.ConvertFromPrimaryStoreCurrencyAsync(rateBase, await _workContext.GetWorkingCurrencyAsync());
                 soModel.Fee = await _priceFormatter.FormatShippingPriceAsync(rate, true);
                 soModel.Rate = rate;
+
                 model.ShippingMethods.Add(soModel);
             }
 

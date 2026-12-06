@@ -540,3 +540,140 @@ tr.plannedMoveRecord {
 .payment-info .info td h3{
     text-align: center;
 }
+
+.shipping-method .method-list,
+.payment-method .method-list {
+  margin: 0 auto 30px;
+  overflow: hidden;
+  text-align: center;
+  font-size: 0;
+}
+
+  .shipping-method .method-list li,
+  .payment-method .method-list li {
+    margin: 20px 0;
+    font-size: 14px; /*reset zeroing*/
+  }
+
+    .shipping-method .method-list li label,
+    .payment-method .method-list li label {
+      font-size: 13px;
+      font-weight: bold;
+      color: #444;
+    }
+
+ .shipping-method .method-description {
+   margin: 5px 0 0;
+ }
+
+#shipping-methods-form .opc-method-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 16px;
+  margin: 0 0 30px;
+  padding: 0;
+  overflow: visible;
+  list-style: none;
+  text-align: left;
+  font-size: 16px;
+}
+
+#shipping-methods-form .opc-shipping-method {
+  position: relative;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  vertical-align: initial;
+  font-size: 16px;
+}
+
+#shipping-methods-form .opc-shipping-method-radio {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 1;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--lg-accent);
+}
+
+#shipping-methods-form .opc-shipping-method-card {
+  display: flex;
+  min-height: 82px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 16px 18px 16px 48px;
+  border: 1px solid var(--lg-line-strong);
+  border-radius: var(--lg-radius);
+  background: var(--lg-surface);
+  box-shadow: var(--lg-shadow);
+  color: var(--lg-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+
+#shipping-methods-form .opc-shipping-method-card:hover {
+  border-color: var(--lg-accent);
+  box-shadow: var(--lg-shadow-lift);
+  transform: translateY(-2px);
+}
+
+#shipping-methods-form .opc-shipping-method-radio:checked + .opc-shipping-method-card {
+  border-color: var(--lg-accent);
+  background: var(--lg-accent-soft);
+  box-shadow: 0 0 0 2px rgba(54, 181, 238, 0.16);
+}
+
+#shipping-methods-form .opc-shipping-method-radio:focus-visible + .opc-shipping-method-card {
+  outline: 3px solid rgba(54, 181, 238, 0.4);
+  outline-offset: 2px;
+}
+
+#shipping-methods-form .opc-shipping-method-details {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+#shipping-methods-form .opc-shipping-method-name {
+  color: var(--lg-ink);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+#shipping-methods-form .opc-shipping-method-description {
+  color: var(--lg-ink-soft);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+#shipping-methods-form .opc-shipping-method-price {
+  flex: 0 0 auto;
+  padding: 6px 10px;
+  border-radius: var(--lg-radius-pill);
+  background: var(--lg-accent-soft);
+  color: var(--lg-ink);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width: 575px) {
+  #shipping-methods-form .opc-method-list {
+    grid-template-columns: 1fr;
+  }
+
+  #shipping-methods-form .opc-shipping-method-card {
+    gap: 10px;
+    padding-right: 12px;
+    padding-left: 44px;
+  }
+}

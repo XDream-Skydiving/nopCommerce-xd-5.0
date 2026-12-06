@@ -6,7 +6,20 @@
 
 <div class="card-body">
     <div class="row">
-        <div class="col-md-6 card-group">
+
+		@*XD UPdate (copied from products)*@
+		@if (!string.IsNullOrEmpty(Model.CheckoutAttributeInfo) && !Model.IsLoggedInAsVendor)
+		{
+			<div class="col-12">
+				<div class="form-group row">
+					<div class="col-md-12">
+						@Html.Raw(Model.CheckoutAttributeInfo)
+					</div>
+				</div>
+			</div>
+		}
+
+		<div class="col-md-6 card-group">
             <div class="card mb-3">
                 <div class="card-header clearfix">
                     @T("Admin.Orders.Fields.BillingAddress")

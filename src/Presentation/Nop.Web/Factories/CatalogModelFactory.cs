@@ -1711,7 +1711,7 @@ public partial class CatalogModelFactory : ICatalogModelFactory
                 var categoryIds = new List<int>();
                 var manufacturerId = 0;
                 var searchInDescriptions = false;
-                var searchInProductTags = false;
+                var searchInProductTags = true; //XD Update
                 var vendorId = 0;
 
                 if (searchModel.advs)
