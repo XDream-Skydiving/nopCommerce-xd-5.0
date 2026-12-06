@@ -277,6 +277,7 @@ public partial class CategoryModelFactory : ICategoryModelFactory
 
                 //fill in additional values (not existing in the entity)
                 categoryProductModel.ProductName = (await _productService.GetProductByIdAsync(productCategory.ProductId))?.Name;
+                categoryProductModel.IsProductPublished = (await _productService.GetProductByIdAsync(productCategory.ProductId))?.Published ?? false;
 
                 return categoryProductModel;
             });

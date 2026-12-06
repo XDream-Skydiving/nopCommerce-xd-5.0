@@ -17,6 +17,14 @@
                     {
                         Title = T("Admin.Catalog.Categories.Products.Fields.Product").Text
                     },
+                    new ColumnProperty(nameof(CategoryProductModel.IsProductPublished))
+                    {
+                        Title = T("Admin.Catalog.Categories.Products.Fields.IsProductPublished").Text,
+                        Width = "150",
+                        ClassName = NopColumnClassDefaults.CenterAll,
+                        Render = new RenderBoolean(),
+                        Editable = false
+                    },
                     new ColumnProperty(nameof(CategoryProductModel.IsFeaturedProduct))
                     {
                         Title = T("Admin.Catalog.Categories.Products.Fields.IsFeaturedProduct").Text,

@@ -20,6 +20,9 @@ public partial record CategoryProductModel : BaseNopEntityModel
     [NopResourceDisplayName("Admin.Catalog.Categories.Products.Fields.IsFeaturedProduct")]
     public bool IsFeaturedProduct { get; set; }
 
+    [NopResourceDisplayName("Admin.Catalog.Categories.Products.Fields.IsProductPublished")]
+    public bool IsProductPublished { get; set; }
+
     [NopResourceDisplayName("Admin.Catalog.Categories.Products.Fields.DisplayOrder")]
     public int DisplayOrder { get; set; }
 
