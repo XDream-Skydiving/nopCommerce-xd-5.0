@@ -1,42 +1,42 @@
 ﻿
 @font-face {
   font-family: 'exo';
-  src: url('/themes/xdream/content/fonts/exo/exo-regular.woff2') format('woff2'), url('/themes/xdream/content/fonts/exo/exo-regular.woff') format('woff');
+  src: url('/themes/Ledger/content/fonts/exo/exo-regular.woff2') format('woff2'), url('/themes/Ledger/content/fonts/exo/exo-regular.woff') format('woff');
   font-weight: normal;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'exo';
-  src: url('/themes/xdream/content/fonts/exo/exo-bold.woff2') format('woff2'), url('/themes/xdream/content/fonts/exo/exo-bold.woff') format('woff');
+  src: url('/themes/Ledger/content/fonts/exo/exo-bold.woff2') format('woff2'), url('/themes/Ledger/content/fonts/exo/exo-bold.woff') format('woff');
   font-weight: bold;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'exo';
-  src: url('/themes/xdream/content/fonts/exo/exo-italic.woff2') format('woff2'), url('/themes/xdream/content/fonts/exo/exo-italic.woff') format('woff');
+  src: url('/themes/Ledger/content/fonts/exo/exo-italic.woff2') format('woff2'), url('/themes/Ledger/content/fonts/exo/exo-italic.woff') format('woff');
   font-weight: normal;
   font-style: italic;
 }
 
 @font-face {
   font-family: 'exo';
-  src: url('/themes/xdream/content/fonts/exo/exo-bolditalic.woff2') format('woff2'), url('/themes/xdream/content/fonts/exo/exo-bolditalic.woff') format('woff');
+  src: url('/themes/Ledger/content/fonts/exo/exo-bolditalic.woff2') format('woff2'), url('/themes/Ledger/content/fonts/exo/exo-bolditalic.woff') format('woff');
   font-weight: bold;
   font-style: italic;
 }
 
 @font-face {
   font-family: 'exo-black';
-  src: url('/themes/xdream/content/fonts/exo/exo-black.woff2') format('woff2'), url('/themes/xdream/content/fonts/exo/exo-black.woff') format('woff');
+  src: url('/themes/Ledger/content/fonts/exo/exo-black.woff2') format('woff2'), url('/themes/Ledger/content/fonts/exo/exo-black.woff') format('woff');
   font-weight: bolder;
   font-style: normal;
 }
 
 @font-face {
   font-family: 'exo-black';
-  src: url('/themes/xdream/content/fonts/exo/exo-blackItalic.woff2') format('woff2'), url('/themes/xdream/content/fonts/exo/exo-blackItalic.woff') format('woff');
+  src: url('/themes/Ledger/content/fonts/exo/exo-blackItalic.woff2') format('woff2'), url('/themes/Ledger/content/fonts/exo/exo-blackItalic.woff') format('woff');
   font-weight: bolder;
   font-style: italic;
 }
@@ -107,15 +107,42 @@
   }
 
   .menu-container.menu-dropdown .menu {
+    position: relative;
+    isolation: isolate;
     justify-content: space-evenly;
     gap: 0;
+  }
+
+  .menu-container.menu-dropdown .menu::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    box-shadow: 0 0 0 100vmax #222;
+    clip-path: inset(0 -100vmax);
   }
 
   .menu-container .menu > .menu__item {
     display: flex;
     flex: 1 1 0;
     min-width: 0;
+  }
+
+  .menu-container .menu > .menu__item + .menu__item {
     border-left: 1px solid #666;
+  }
+
+  .menu-container .menu > .menu__item.category-display-order-accent {
+    background-color: var(--lg-accent);
+  }
+
+  .menu-container .menu > .menu__item.category-display-order-accent > .menu__link,
+  .menu-container .menu > .menu__item.category-display-order-accent > .menu__item-toggle > .menu__link,
+  .menu-container .menu > .menu__item.category-display-order-accent > .menu__link:hover,
+  .menu-container .menu > .menu__item.category-display-order-accent > .menu__item-toggle > .menu__link:hover {
+    color: #fff;
+    font-weight: bold;
+    background-color: transparent;
   }
 
     .menu-container .menu > .menu__item > .menu__item-toggle {
@@ -256,8 +283,12 @@
   border-radius: 5px;
 }
 
+.attributes .attribute-squares .backorder .attribute-square-container {
+  background: none; /*Override cross*/
+}
+
 .attribute-squares .selected-value .attribute-square-container {
-  background: none !important;
+  background: none;
   border: 3px solid #444;
 }
 
@@ -285,9 +316,7 @@
   background-clip: content-box;
 }
 
-.attributes .attribute-squares .backorder .attribute-square-container {
-  /*background: none; /*Override cross*/
-}
+
 
 .product-details-page .short-description .rental-logos {
   text-align: center;

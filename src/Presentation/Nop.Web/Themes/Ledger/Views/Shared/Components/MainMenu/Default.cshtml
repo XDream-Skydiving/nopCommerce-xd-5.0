@@ -1,6 +1,8 @@
 @model MenuModel
 
 @using Nop.Core.Domain.Menus;
+@using Nop.Services.Catalog;
+@inject ICategoryService CategoryService
 
 <script src="~/js/public.menu.js" asp-location="Footer"></script>
 <script asp-location="Footer">
@@ -43,22 +45,30 @@
     <div role="menu" class="menu @Model.CssClass" aria-labelledby="menu-@Model.Id">
         @foreach (var menuItem in Model.Items)
         {
-            @if (menuItem.ChildrenItems.Any())
+            var renderedItem = menuItem;
+            if (menuItem.MenuItemType == MenuItemType.Category && menuItem.EntityId > 0)
             {
-                @switch (menuItem.Template)
+                var category = await CategoryService.GetCategoryByIdAsync(menuItem.EntityId);
+                if (category?.DisplayOrder == 15000)
+                    renderedItem = menuItem with { CssClass = $"{menuItem.CssClass} category-display-order-accent" };
+            }
+
+            @if (renderedItem.ChildrenItems.Any())
+            {
+                @switch (renderedItem.Template)
                 {
                     case MenuItemTemplate.Grid:
-                        @await Html.PartialAsync("~/Views/Shared/Components/MainMenu/_MenuItem.Grid.cshtml", menuItem)
+                        @await Html.PartialAsync("~/Views/Shared/Components/MainMenu/_MenuItem.Grid.cshtml", renderedItem)
                         break;
                     default:
-                        @await Html.PartialAsync("~/Views/Shared/Components/MainMenu/_MenuItem.List.cshtml", menuItem)
+                        @await Html.PartialAsync("~/Views/Shared/Components/MainMenu/_MenuItem.List.cshtml", renderedItem)
                         break;
                 }
             }
             else
             {
-                <div class="menu__item @menuItem.CssClass" role="menuitem">
-                    @await Html.PartialAsync("~/Views/Shared/Components/MainMenu/_MenuItem.cshtml", menuItem)
+                <div class="menu__item @renderedItem.CssClass" role="menuitem">
+                    @await Html.PartialAsync("~/Views/Shared/Components/MainMenu/_MenuItem.cshtml", renderedItem)
                 </div>
             }
         }

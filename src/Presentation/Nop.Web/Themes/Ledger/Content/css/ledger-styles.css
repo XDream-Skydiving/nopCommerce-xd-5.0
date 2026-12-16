@@ -1125,7 +1125,7 @@ input[type="button"] {
 }
 
 .attribute-squares .selected-value .attribute-square-container {
-  background-color: var(--lg-accent);
+  /*background-color: var(--lg-accent);*/
 }
 
 .attribute-squares li input {
