@@ -1534,7 +1534,8 @@ public partial class ShoppingCartModelFactory : IShoppingCartModelFactory
                         Price = shippingRateString,
                         Rate = shippingRate,
                         DeliveryDateFormat = deliveryDateFormat,
-                        Selected = selected
+                        Selected = selected,
+                        IsPickupInStore = option.IsPickupInStore
                     });
                 }
 
@@ -1544,6 +1545,7 @@ public partial class ShoppingCartModelFactory : IShoppingCartModelFactory
                     model.ShippingOptions = (_shippingSettings.ShippingSorting switch
                     {
                         ShippingSortingEnum.ShippingCost => model.ShippingOptions.OrderBy(option => option.Rate),
+                        ShippingSortingEnum.ShippingCostThenPickup => model.ShippingOptions.OrderBy(option => option.IsPickupInStore).ThenBy(option => option.Rate),
                         _ => model.ShippingOptions.OrderBy(option => option.DisplayOrder)
                     }).ToList();
                 }

@@ -58,6 +58,8 @@ public partial record EstimateShippingResultModel : BaseNopModel
         public int DisplayOrder { get; set; }
 
         public bool Selected { get; set; }
+
+        public bool IsPickupInStore { get; set; }
     }
 
     #endregion

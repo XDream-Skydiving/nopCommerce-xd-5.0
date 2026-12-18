@@ -417,6 +417,7 @@ public partial class CheckoutModelFactory : ICheckoutModelFactory
                 model.ShippingMethods = (_shippingSettings.ShippingSorting switch
                 {
                     ShippingSortingEnum.ShippingCost => model.ShippingMethods.OrderBy(option => option.Rate),
+                    ShippingSortingEnum.ShippingCostThenPickup => model.ShippingMethods.OrderBy(option => option.ShippingOption.IsPickupInStore).ThenBy(option => option.Rate).ThenBy(option => option.DisplayOrder),
                     _ => model.ShippingMethods.OrderBy(option => option.DisplayOrder)
                 }).ToList();
             }

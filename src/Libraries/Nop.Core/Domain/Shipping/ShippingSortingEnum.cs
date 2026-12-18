@@ -13,5 +13,10 @@ public enum ShippingSortingEnum
     /// <summary>
     /// Shipping Cost
     /// </summary>
-    ShippingCost = 2
+    ShippingCost = 2,
+
+    /// <summary>
+    /// Shipping Cost then Pickup //XD Update
+    /// </summary>
+    ShippingCostThenPickup = 10
 }
