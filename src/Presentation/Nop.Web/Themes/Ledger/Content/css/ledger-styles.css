@@ -860,6 +860,7 @@ input[type="button"] {
 
 .menu__grid-view {
   position: absolute;
+  top: 100%;
   left: 0;
   background-color: #fff;
   box-shadow: 0 0 2px rgba(0, 0, 0, .2);
@@ -1924,7 +1925,7 @@ input[type="button"] {
 
 /* Attributes / variants */
 .attributes dl {
-  margin: 12px 0;
+  margin: 2px 0;
 }
 .attributes dt {
   font-weight: 600;
@@ -2213,7 +2214,7 @@ input[type="button"] {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin: 14px 0;
+  margin: 0;
 }
 
 .rental-attributes .datepicker {
@@ -5912,6 +5913,7 @@ a.skip:hover {
   .menu__grid-view {
     display: block;
     position: relative;
+    top: auto;
     padding: 0;
     overflow: hidden;
     opacity: 1;

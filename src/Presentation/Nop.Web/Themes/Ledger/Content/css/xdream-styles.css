@@ -316,7 +316,25 @@
   background-clip: content-box;
 }
 
+.rental-attributes .direct-debit{
+    margin-bottom: 10px;
+}
 
+.rental-attributes .direct-debit p {
+  margin: 0 0 10px;
+}
+
+.rental-attributes .direct-debit a.button-1 {
+  color: #fff !important;
+  margin: 5px 0;
+}
+
+.xd-rentals-page .picture-gallery .picture img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
+}
 
 .product-details-page .short-description .rental-logos {
   text-align: center;
@@ -439,8 +457,16 @@
 
 
 .attributes {
-  margin: 10px 0;
+  margin: 0 0;
 }
+
+  .attributes label.text-prompt {
+    font-family: var(--lg-font-display);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--lg-ink);
+    font-size: 18px;
+  }
 
   .attributes dl {
     overflow: hidden;
@@ -451,7 +477,7 @@
   .attribute-label {
     display: block;
     margin: 0 0 5px;
-    white-space: nowrap;
+    /*white-space: nowrap;*/
     font-weight: bold;
     color: #444;
   }
@@ -471,13 +497,27 @@
     max-width: 100%;
   }
 
-  .attributes .option-list label {
-    margin: 0 5px;
+  .attributes .option-list:not(.attribute-squares):not(.text-squares) li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 8px 0;
+  }
+
+  .attributes .option-list:not(.text-squares) label {
+    margin: 3px 0;
+    height: 1.3em;
+    line-height: 1.3em;
   }
 
   .attributes .option-list input[type=radio] {
     width: 1.3em;
     height: 1.3em;
+  }
+
+  .attributes .option-list:not(.text-squares) input[type=radio] {
+    margin: 0;
+    flex: none;
   }
 
   .attributes .datepicker {

@@ -2,18 +2,21 @@
 
 @using Nop.Core.Domain.Catalog
 @using Nop.Core.Domain.Seo
+@using Nop.Services.Configuration
 @using Nop.Services.Helpers
 @using Nop.Services.Html
 
 @inject IHtmlFormatter htmlFormatter
 @inject IWebHelper webHelper
 @inject SeoSettings seoSettings
+@inject ISettingService settingService
 
 @{
     Layout = "_ColumnsOne";
 
     await Html.RenderPartialAsync("_StockStatus", Model);
     var inStock = Model.CustomProperties["Ledger.InStock"] == "true";
+    var directDebitLink = await settingService.GetSettingByKeyAsync<string>("xdrentals.directdebitlink");
 
     //title
     NopHtml.AddTitleParts(!string.IsNullOrEmpty(Model.MetaTitle) ? Model.MetaTitle : Model.Name);
@@ -72,14 +75,26 @@
 		<form asp-route="Product" asp-route-sename="@Model.SeName" method="post" id="product-details-form">
 
 			<article data-productid="@Model.Id">
+                <!--product breadcrumb-->
+                @await Html.PartialAsync("_ProductBreadcrumb", Model.Breadcrumb)
+
 				@if (!string.IsNullOrEmpty(Model.ShortDescription))
 				{
 					<div class="short-description rental-short-description">
 						@Html.Raw(Model.ShortDescription)
 					</div>
-				}
+				}               
+
 				<div class="product-essential">
+                    
+
 					<div class="rental-attributes">
+
+                        <div class="direct-debit">
+                            <p>@T("xdrentals.directdebitrequired")</p>
+                            <a target="_blank" class="button-1" href="@directDebitLink">Set Up Direct Debit</a>
+                        </div>
+
 						<!--attributes-->
 						@{
 							var dataDictAttributes = new ViewDataDictionary(ViewData);
@@ -106,8 +121,7 @@
 					<div class="overview">
 						@await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.ProductDetailsEssentialTop, additionalData = Model })
 						<div class="picture-banner">
-							<!--product breadcrumb-->
-							@await Html.PartialAsync("_ProductBreadcrumb", Model.Breadcrumb)
+							
 							<div class="product-name">
 								<h1>
 									@Model.Name
@@ -158,7 +172,7 @@
 							@{
 								var dataDictAddToWishlist = new ViewDataDictionary(ViewData);
 								dataDictAddToWishlist.TemplateInfo.HtmlFieldPrefix = $"addtocart_{Model.Id}";
-								@await Html.PartialAsync("_AddToWishlist", Model.AddToCart, dataDictAddToWishlist)
+								// @await Html.PartialAsync("_AddToWishlist", Model.AddToCart, dataDictAddToWishlist)
 							}
 							@await Html.PartialAsync("_CompareProductsButton", Model)
 							@await Html.PartialAsync("_ProductEmailAFriendButton", Model)
